@@ -12,9 +12,12 @@
 | `PORT` | No | `3000` | Server port |
 | `NODE_ENV` | No | `production` | Runtime environment |
 | `NEXT_PUBLIC_APP_URL` | No | `http://localhost:3000` | Canonical application URL |
-| `AI_PROVIDER` | No | `mock` | `mock`, `gemini`, `openai`, or `anthropic` |
-| `AI_API_KEY` | No | `""` | Server-only API key (never exposed to browser) |
-| `AI_MODEL_NAME` | No | `gemini-1.5-flash` | Target model name |
+| `AI_PROVIDER` | No | `mock` | `groq` (recommended), `openai`, `gemini`, or `mock` (local deterministic engine) |
+| `GROQ_API_KEY` | No | `""` | Server-only Groq API key (auto-selects `groq` when set) |
+| `AI_API_KEY` | No | `""` | Server-only API key fallback for `groq`/`openai`/`gemini` |
+| `AI_MODEL_NAME` | No | `llama-3.3-70b-versatile` | Target model name (`llama-3.3-70b-versatile` for Groq) |
+| `AI_TIMEOUT_MS` | No | `20000` | Per-request LLM timeout in milliseconds |
+| `AI_MAX_RETRIES` | No | `2` | Retries on HTTP 429 / 5xx transient errors |
 | `MAX_FILE_SIZE_BYTES` | No | `26214400` | Max CSV upload size (25 MB) |
 | `MAX_ROW_COUNT` | No | `10000` | Max CSV rows per dataset |
 

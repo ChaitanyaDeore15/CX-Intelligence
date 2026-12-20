@@ -9,7 +9,8 @@
 | **Phase 5** | Theme Detection & Customer Pain-Point Analysis | Week 5 | **Done** | 2026-11-05 | `fd9eaa9` |
 | **Phase 6** | AI-Generated CX Insights & Evidence Linking | Week 6 | **Done** | 2026-11-05 | `fd0b814` |
 | **Phase 7** | Reporting, Export, Privacy & Performance | Week 7 | **Done** | 2026-12-20 | `2cb651d` |
-| **Phase 8** | Integration Testing, Pilot Evaluation & Launch Readiness | Week 8 | **Done** | 2026-12-20 | HEAD |
+| **Phase 8** | Integration Testing, Pilot Evaluation & Launch Readiness | Week 8 | **Done** | 2026-12-20 | `90f1f48` |
+| **Enhancement** | Groq LLM Integration, Monthly Trends, Score/Date Filters & Theme Drill-Down | Post-MVP | **Done** | 2026-12-21 | Pending commit |
 
 ## Phase 7 Deliverables (Reporting, Export, Privacy & Performance)
 - [x] Formula-injection-safe CSV export engine (`src/lib/reports.ts`) supporting `responses`, `segments`, `themes`, and `insights` tables with UTF-8 BOM, RFC-4180 quoting, CWE-1236 sanitization, and optional PII masking (`maskPii=true` default).

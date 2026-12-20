@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { classifyCommentSentiment } from '@/lib/sentiment';
+import { classifyCommentsBatch } from '@/lib/sentiment';
 import { checkRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 import { logEvent } from '@/lib/logger';
 
@@ -60,26 +60,20 @@ export async function POST(
     });
     jobId = job.id;
 
-    // Classify and batch-insert results (eliminates N+1 database inserts for large datasets)
-    const resultsBatch: Array<{
-      responseId: string;
-      sentiment: string;
-      confidence: number;
-      explanation: string;
-      modelName: string;
-    }> = [];
+    // Classify in controlled batches (uses Groq/configured LLM when available, deterministic fallback otherwise)
+    const validItems = unanalyzed
+      .filter((r): r is { id: string; commentText: string } => Boolean(r.commentText && r.commentText.trim().length > 0))
+      .map((r) => ({ id: r.id, commentText: r.commentText }));
 
-    for (const r of unanalyzed) {
-      if (!r.commentText || r.commentText.trim().length === 0) continue;
-      const res = await classifyCommentSentiment(r.commentText);
-      resultsBatch.push({
-        responseId: r.id,
-        sentiment: res.sentiment,
-        confidence: res.confidence,
-        explanation: res.explanation,
-        modelName: process.env.AI_PROVIDER === 'gemini' && process.env.AI_API_KEY ? 'gemini-assisted-v1' : 'cx-nlp-engine-v1',
-      });
-    }
+    const { results: classified, usedLlm, promptVersion } = await classifyCommentsBatch(validItems);
+
+    const resultsBatch = classified.map((res) => ({
+      responseId: res.id,
+      sentiment: res.sentiment,
+      confidence: res.confidence,
+      explanation: res.explanation,
+      modelName: res.modelName,
+    }));
 
     for (let i = 0; i < resultsBatch.length; i += INSERT_BATCH_SIZE) {
       const chunk = resultsBatch.slice(i, i + INSERT_BATCH_SIZE);
@@ -108,6 +102,8 @@ export async function POST(
           detailsJson: JSON.stringify({
             jobId: job.id,
             processedItems: resultsBatch.length,
+            usedLlm,
+            promptVersion,
             durationMs,
           }),
         },
@@ -118,6 +114,7 @@ export async function POST(
       datasetId: id,
       jobId: job.id,
       processedItems: resultsBatch.length,
+      usedLlm,
       durationMs,
     });
 
@@ -127,6 +124,8 @@ export async function POST(
         jobId: job.id,
         processedItems: resultsBatch.length,
         totalItems: unanalyzed.length,
+        usedLlm,
+        promptVersion,
         durationMs,
       },
     });

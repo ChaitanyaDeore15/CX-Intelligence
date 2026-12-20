@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { calculateNps, calculateCsat } from '@/lib/metrics';
-import { computeWeeklyTrends, computeSegmentMetrics } from '@/lib/analytics';
+import { computeWeeklyTrends, computeMonthlyTrends, computeSegmentMetrics } from '@/lib/analytics';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +18,9 @@ export async function GET(
     const customerType = searchParams.get('customerType');
     const startDate = searchParams.get('startDate');
     const endDate = searchParams.get('endDate');
+    const granularity = searchParams.get('granularity') === 'monthly' ? 'monthly' : 'weekly';
+    const npsBracket = searchParams.get('npsBracket'); // PROMOTER | PASSIVE | DETRACTOR
+    const csatBracket = searchParams.get('csatBracket'); // SATISFIED | NEUTRAL | DISSATISFIED
 
     // Build Prisma where filter
     const whereClause: any = { datasetId: id };
@@ -28,30 +31,46 @@ export async function GET(
     if (startDate || endDate) {
       whereClause.responseDate = {};
       if (startDate) whereClause.responseDate.gte = new Date(startDate);
-      if (endDate) whereClause.responseDate.lte = new Date(endDate);
+      if (endDate) {
+        const end = new Date(endDate);
+        end.setUTCHours(23, 59, 59, 999);
+        whereClause.responseDate.lte = end;
+      }
     }
 
-    const responses = await prisma.surveyResponse.findMany({
-      where: whereClause,
-      select: {
-        id: true,
-        sourceId: true,
-        npsScore: true,
-        csatScore: true,
-        responseDate: true,
-        commentText: true,
-        product: true,
-        region: true,
-        customerType: true,
-      },
-    });
+    if (npsBracket === 'PROMOTER') whereClause.npsScore = { gte: 9, lte: 10 };
+    else if (npsBracket === 'PASSIVE') whereClause.npsScore = { gte: 7, lte: 8 };
+    else if (npsBracket === 'DETRACTOR') whereClause.npsScore = { gte: 0, lte: 6 };
 
-    // Deterministic overall metrics
+    if (csatBracket === 'SATISFIED') whereClause.csatScore = { gte: 4 };
+    else if (csatBracket === 'NEUTRAL') whereClause.csatScore = 3;
+    else if (csatBracket === 'DISSATISFIED') whereClause.csatScore = { lte: 2 };
+
+    const [responses, allRecordsForFilters] = await Promise.all([
+      prisma.surveyResponse.findMany({
+        where: whereClause,
+        select: {
+          id: true,
+          sourceId: true,
+          npsScore: true,
+          csatScore: true,
+          responseDate: true,
+          commentText: true,
+          product: true,
+          region: true,
+          customerType: true,
+        },
+      }),
+      prisma.surveyResponse.findMany({
+        where: { datasetId: id },
+        select: { product: true, region: true, customerType: true, responseDate: true },
+      }),
+    ]);
+
     const nps = calculateNps(responses.map((r) => r.npsScore));
     const csat = calculateCsat(responses.map((r) => r.csatScore));
     const commentCount = responses.filter((r) => Boolean(r.commentText)).length;
 
-    // Segment breakdowns
     const productSegments = computeSegmentMetrics(
       responses.map((r) => ({ npsScore: r.npsScore, csatScore: r.csatScore, segmentVal: r.product }))
     );
@@ -62,29 +81,27 @@ export async function GET(
       responses.map((r) => ({ npsScore: r.npsScore, csatScore: r.csatScore, segmentVal: r.customerType }))
     );
 
-    // Weekly time-series trends
-    const trends = computeWeeklyTrends(
-      responses.map((r) => ({
-        responseDate: r.responseDate,
-        npsScore: r.npsScore,
-        csatScore: r.csatScore,
-      }))
-    );
-
-    // Extract unique filter options
-    const allRecordsForFilters = await prisma.surveyResponse.findMany({
-      where: { datasetId: id },
-      select: { product: true, region: true, customerType: true },
-    });
+    const trendInput = responses.map((r) => ({
+      responseDate: r.responseDate,
+      npsScore: r.npsScore,
+      csatScore: r.csatScore,
+    }));
+    const trends = granularity === 'monthly' ? computeMonthlyTrends(trendInput) : computeWeeklyTrends(trendInput);
 
     const products = Array.from(new Set(allRecordsForFilters.map((r) => r.product).filter(Boolean))) as string[];
     const regions = Array.from(new Set(allRecordsForFilters.map((r) => r.region).filter(Boolean))) as string[];
     const customerTypes = Array.from(new Set(allRecordsForFilters.map((r) => r.customerType).filter(Boolean))) as string[];
 
+    const validDates = allRecordsForFilters
+      .map((r) => r.responseDate)
+      .filter((d): d is Date => d instanceof Date && !isNaN(d.getTime()))
+      .sort((a, b) => a.getTime() - b.getTime());
+
     return NextResponse.json({
       success: true,
       data: {
         totalFilteredRecords: responses.length,
+        granularity,
         nps,
         csat,
         commentCount,
@@ -98,6 +115,13 @@ export async function GET(
           products,
           regions,
           customerTypes,
+          dateBounds:
+            validDates.length > 0
+              ? {
+                  min: validDates[0].toISOString().split('T')[0],
+                  max: validDates[validDates.length - 1].toISOString().split('T')[0],
+                }
+              : null,
         },
       },
     });
@@ -107,7 +131,7 @@ export async function GET(
         success: false,
         error: {
           code: 'ANALYTICS_FAILED',
-          message: error instanceof Error ? error.message : 'Unknown analytics error',
+          message: 'Failed to compute analytics for dataset.',
         },
       },
       { status: 500 }

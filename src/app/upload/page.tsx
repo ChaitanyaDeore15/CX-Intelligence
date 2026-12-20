@@ -48,6 +48,7 @@ export default function UploadPage() {
     rejectedRows: number;
     issues: Array<{ rowNumber: number; column?: string; message: string; severity: string }>;
   } | null>(null);
+  const [csatMax, setCsatMax] = useState<number>(5);
   const [confirming, setConfirming] = useState(false);
 
   const handleFile = async (file: File) => {
@@ -96,7 +97,7 @@ export default function UploadPage() {
           mapping,
           csvText: csvRawText,
           csatMin: 1,
-          csatMax: 5,
+          csatMax,
         }),
       });
       const data = await res.json();
@@ -122,6 +123,8 @@ export default function UploadPage() {
         body: JSON.stringify({
           mapping,
           csvText: csvRawText,
+          csatMin: 1,
+          csatMax,
         }),
       });
       const data = await res.json();
@@ -325,6 +328,21 @@ export default function UploadPage() {
                     </select>
                   </div>
                 ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 p-3 rounded-lg bg-indigo-50/60 border border-indigo-100 text-xs">
+                <Sliders className="h-4 w-4 text-indigo-600" />
+                <span className="font-semibold text-indigo-900">CSAT Score Scale:</span>
+                <select
+                  aria-label="CSAT score scale"
+                  value={csatMax}
+                  onChange={(e) => setCsatMax(Number(e.target.value))}
+                  className="bg-white border border-indigo-200 rounded-md px-2.5 py-1 text-slate-800 font-medium"
+                >
+                  <option value={5}>1–5 Scale (default, satisfied &ge; 4)</option>
+                  <option value={7}>1–7 Scale</option>
+                  <option value={10}>1–10 Scale</option>
+                </select>
               </div>
 
               {/* Data Preview */}

@@ -4,7 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Sparkles, RefreshCw, Quote } from 'lucide-react';
+import { Alert } from '@/components/ui/Alert';
+import { Sparkles, Quote } from 'lucide-react';
 
 export default function InsightsPage() {
   const [datasets, setDatasets] = useState<any[]>([]);
@@ -12,6 +13,9 @@ export default function InsightsPage() {
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [insights, setInsights] = useState<any[]>([]);
+  const [categoryFilter, setCategoryFilter] = useState('ALL');
+  const [strengthFilter, setStrengthFilter] = useState('ALL');
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
   useEffect(() => {
     fetch('/api/datasets')
@@ -40,28 +44,39 @@ export default function InsightsPage() {
   };
 
   useEffect(() => {
+    setStatusNotice(null);
     loadInsights();
   }, [selectedDatasetId]);
 
   const handleGenerateInsights = async () => {
     if (!selectedDatasetId) return;
     setGenerating(true);
+    setStatusNotice(null);
     try {
       const res = await fetch(`/api/datasets/${selectedDatasetId}/insights`, {
         method: 'POST',
       });
       const data = await res.json();
       if (data.success) {
+        setStatusNotice(
+          `Generated ${data.data.insightsCount} evidence-verified insights using ${data.data.usedLlm ? `LLM (${data.data.modelName})` : 'deterministic insights fallback'}.`
+        );
         loadInsights();
       } else {
         alert(data.error?.message || 'Insight generation failed');
       }
-    } catch (e) {
+    } catch {
       alert('Error communicating with insight engine');
     } finally {
       setGenerating(false);
     }
   };
+
+  const filteredInsights = insights.filter((ins) => {
+    const matchCat = categoryFilter === 'ALL' || ins.category === categoryFilter;
+    const matchStr = strengthFilter === 'ALL' || ins.evidenceStrength === strengthFilter;
+    return matchCat && matchStr;
+  });
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
@@ -76,6 +91,7 @@ export default function InsightsPage() {
         <div className="flex items-center gap-3">
           {datasets.length > 0 && (
             <select
+              aria-label="Select dataset for insights"
               value={selectedDatasetId}
               onChange={(e) => setSelectedDatasetId(e.target.value)}
               className="text-xs font-semibold bg-white border border-slate-300 rounded-lg p-2 text-slate-800 shadow-sm"
@@ -99,8 +115,38 @@ export default function InsightsPage() {
         </div>
       </div>
 
+      {statusNotice && <Alert variant="success">{statusNotice}</Alert>}
+
+      {insights.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+          <select
+            aria-label="Filter by category"
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700"
+          >
+            <option value="ALL">All Categories</option>
+            <option value="PRODUCT_GAP">Product Gap</option>
+            <option value="SERVICE_ISSUE">Service Issue</option>
+            <option value="CHURN_RISK">Churn Risk</option>
+            <option value="POSITIVE_HIGHLIGHT">Positive Highlight</option>
+          </select>
+          <select
+            aria-label="Filter by evidence strength"
+            value={strengthFilter}
+            onChange={(e) => setStrengthFilter(e.target.value)}
+            className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700"
+          >
+            <option value="ALL">All Evidence Strengths</option>
+            <option value="STRONG">Strong</option>
+            <option value="MODERATE">Moderate</option>
+            <option value="PRELIMINARY">Preliminary</option>
+          </select>
+        </div>
+      )}
+
       <div className="space-y-4">
-        {insights.map((insight) => (
+        {filteredInsights.map((insight) => (
           <Card key={insight.id} className="p-6 border-l-4 border-l-indigo-600">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -128,7 +174,12 @@ export default function InsightsPage() {
               </div>
             </div>
 
-            {/* Evidence Linkage */}
+            {insight.limitations && (
+              <div className="mt-3 text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                <strong>Limitation:</strong> {insight.limitations}
+              </div>
+            )}
+
             {insight.evidences && insight.evidences.length > 0 && (
               <div className="mt-4 pt-4 border-t border-slate-100">
                 <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2">
@@ -157,12 +208,16 @@ export default function InsightsPage() {
           </Card>
         ))}
 
-        {insights.length === 0 && (
+        {!loading && filteredInsights.length === 0 && (
           <Card className="p-12 text-center text-slate-500 space-y-3">
             <Sparkles className="h-8 w-8 text-slate-300 mx-auto" />
-            <h4 className="font-semibold text-slate-800">No Insights Generated Yet</h4>
+            <h4 className="font-semibold text-slate-800">
+              {insights.length === 0 ? 'No Insights Generated Yet' : 'No Insights Match Active Filters'}
+            </h4>
             <p className="text-xs max-w-sm mx-auto">
-              Click &ldquo;Generate Fresh Insights&rdquo; to analyze the selected dataset and extract actionable findings.
+              {insights.length === 0
+                ? 'Click “Generate Fresh Insights” to analyze the selected dataset and extract actionable findings.'
+                : 'Try resetting the category or evidence strength filter.'}
             </p>
           </Card>
         )}

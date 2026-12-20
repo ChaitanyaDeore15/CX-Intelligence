@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { extractSemanticThemes } from '@/lib/themes';
+import { discoverThemesWithLlm } from '@/lib/themes';
 import { checkRateLimit, getClientIdentifier } from '@/lib/rate-limit';
 import { logEvent } from '@/lib/logger';
 
@@ -51,7 +51,7 @@ export async function POST(
         typeof r.commentText === 'string' && r.commentText.trim().length > 0
     );
 
-    const extracted = extractSemanticThemes(validComments);
+    const { themes: extracted, usedLlm, modelName } = await discoverThemesWithLlm(validComments);
 
     const job = await prisma.analysisJob.create({
       data: {
@@ -132,6 +132,8 @@ export async function POST(
       data: {
         discoveredThemesCount: extracted.length,
         analyzedComments: validComments.length,
+        usedLlm,
+        modelName,
         durationMs,
         themes: extracted,
       },

@@ -1,16 +1,18 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Card, CardHeader } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { MessageSquare, Sparkles, RefreshCw, Search } from 'lucide-react';
+import { Alert } from '@/components/ui/Alert';
+import { Sparkles, Search } from 'lucide-react';
 
 export default function SentimentPage() {
   const [datasets, setDatasets] = useState<any[]>([]);
   const [selectedDatasetId, setSelectedDatasetId] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [analyzing, setAnalyzing] = useState(false);
+  const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [sentimentData, setSentimentData] = useState<{
     total: number;
     positive: number;
@@ -26,6 +28,7 @@ export default function SentimentPage() {
   });
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [sentimentFilter, setSentimentFilter] = useState<'ALL' | 'POSITIVE' | 'NEUTRAL' | 'NEGATIVE'>('ALL');
 
   useEffect(() => {
     fetch('/api/datasets')
@@ -54,32 +57,39 @@ export default function SentimentPage() {
   };
 
   useEffect(() => {
+    setStatusNotice(null);
     loadSentiments();
   }, [selectedDatasetId]);
 
   const handleRunBatch = async () => {
     if (!selectedDatasetId) return;
     setAnalyzing(true);
+    setStatusNotice(null);
     try {
       const res = await fetch(`/api/datasets/${selectedDatasetId}/sentiment/analyze`, {
         method: 'POST',
       });
       const data = await res.json();
       if (data.success) {
+        setStatusNotice(
+          `Classified ${data.data.processedItems} comments in ${data.data.durationMs}ms (${data.data.usedLlm ? 'Groq/LLM mode' : 'deterministic local NLP fallback'}).`
+        );
         loadSentiments();
       } else {
         alert(data.error?.message || 'Failed to analyze sentiments');
       }
-    } catch (e) {
+    } catch {
       alert('Error communicating with sentiment engine');
     } finally {
       setAnalyzing(false);
     }
   };
 
-  const filtered = sentimentData.sentiments.filter((s) =>
-    (s.response?.commentText || '').toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filtered = sentimentData.sentiments.filter((s) => {
+    const matchesQuery = (s.response?.commentText || '').toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSentiment = sentimentFilter === 'ALL' || s.sentiment === sentimentFilter;
+    return matchesQuery && matchesSentiment;
+  });
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
@@ -87,13 +97,14 @@ export default function SentimentPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Sentiment Explorer</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Comment-level sentiment classification with explicit confidence and source traceability.
+            Comment-level sentiment classification with explicit confidence, model traceability, and PII masking.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {datasets.length > 0 && (
             <select
+              aria-label="Select dataset for sentiment"
               value={selectedDatasetId}
               onChange={(e) => setSelectedDatasetId(e.target.value)}
               className="text-xs font-semibold bg-white border border-slate-300 rounded-lg p-2 text-slate-800 shadow-sm"
@@ -116,6 +127,8 @@ export default function SentimentPage() {
           </Button>
         </div>
       </div>
+
+      {statusNotice && <Alert variant="success">{statusNotice}</Alert>}
 
       {/* Aggregate Sentiment Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -159,15 +172,28 @@ export default function SentimentPage() {
               Direct link between classified sentiment, raw feedback text, and linked CX scores
             </p>
           </div>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search comments..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="text-xs border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-            <Search className="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Filter by sentiment"
+              value={sentimentFilter}
+              onChange={(e) => setSentimentFilter(e.target.value as typeof sentimentFilter)}
+              className="text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-700"
+            >
+              <option value="ALL">All Sentiments</option>
+              <option value="POSITIVE">Positive</option>
+              <option value="NEUTRAL">Neutral</option>
+              <option value="NEGATIVE">Negative</option>
+            </select>
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search comments..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="text-xs border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <Search className="h-3.5 w-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+            </div>
           </div>
         </div>
 
@@ -177,7 +203,7 @@ export default function SentimentPage() {
               <tr>
                 <th className="py-3 px-5">Source ID</th>
                 <th className="py-3 px-5">Feedback Comment</th>
-                <th className="py-3 px-5">Sentiment</th>
+                <th className="py-3 px-5">Sentiment / Model</th>
                 <th className="py-3 px-5">NPS</th>
                 <th className="py-3 px-5">CSAT</th>
                 <th className="py-3 px-5">Product / Segment</th>
@@ -192,7 +218,7 @@ export default function SentimentPage() {
                   <td className="py-3.5 px-5 text-slate-800 max-w-md">
                     &ldquo;{s.response.commentText}&rdquo;
                   </td>
-                  <td className="py-3.5 px-5">
+                  <td className="py-3.5 px-5 space-y-1">
                     <Badge
                       variant={
                         s.sentiment === 'POSITIVE'
@@ -202,8 +228,11 @@ export default function SentimentPage() {
                           : 'warning'
                       }
                     >
-                      {s.sentiment}
+                      {s.sentiment} ({Math.round((s.confidence ?? 0) * 100)}%)
                     </Badge>
+                    {s.modelName && (
+                      <div className="text-[10px] font-mono text-slate-400">{s.modelName}</div>
+                    )}
                   </td>
                   <td className="py-3.5 px-5 font-semibold text-slate-900">
                     {s.response.npsScore ?? '—'}
@@ -217,7 +246,7 @@ export default function SentimentPage() {
                 </tr>
               ))}
 
-              {filtered.length === 0 && (
+              {!loading && filtered.length === 0 && (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-400">
                     {sentimentData.total === 0

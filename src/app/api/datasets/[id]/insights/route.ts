@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db';
 import { calculateNps, calculateCsat } from '@/lib/metrics';
 import { computeWeeklyTrends, computeSegmentMetrics } from '@/lib/analytics';
 import { extractSemanticThemes } from '@/lib/themes';
-import { generateEvidenceGroundedInsights } from '@/lib/insights';
+import { generateInsightsWithLlm } from '@/lib/insights';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,7 +57,7 @@ export async function POST(
 
     const themes = extractSemanticThemes(commentsForThemes);
 
-    const generated = generateEvidenceGroundedInsights({
+    const { insights: generated, usedLlm, modelName } = await generateInsightsWithLlm({
       datasetId: id,
       overallNps,
       overallCsat,
@@ -110,6 +110,8 @@ export async function POST(
         detailsJson: JSON.stringify({
           insightsCount: generated.length,
           analyzedResponses: responses.length,
+          usedLlm,
+          modelName,
         }),
       },
     });
@@ -118,6 +120,8 @@ export async function POST(
       success: true,
       data: {
         insightsCount: generated.length,
+        usedLlm,
+        modelName,
         insights: generated,
       },
     });

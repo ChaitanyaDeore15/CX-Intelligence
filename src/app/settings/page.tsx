@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { RETENTION_POLICY } from '@/lib/privacy';
+import { resolveLlmConfig } from '@/lib/llm';
 import { Card, CardHeader, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -10,9 +11,10 @@ import { Cpu, ShieldCheck, Trash2, Clock } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
-  const aiProvider = (process.env.AI_PROVIDER || 'mock').toUpperCase();
-  const aiKeyConfigured = Boolean(process.env.AI_API_KEY);
-  const aiModelName = process.env.AI_MODEL_NAME || 'gemini-1.5-flash';
+  const llm = resolveLlmConfig();
+  const aiProvider = llm.provider.toUpperCase();
+  const aiKeyConfigured = llm.provider !== 'mock' && llm.apiKey.length > 0;
+  const aiModelName = llm.model;
 
   let auditEvents: Array<{
     id: string;

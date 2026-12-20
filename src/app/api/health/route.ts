@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { resolveLlmConfig } from '@/lib/llm';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,7 @@ export async function GET() {
 
   const responseTimeMs = Date.now() - startTime;
   const healthy = dbStatus === 'connected';
+  const llm = resolveLlmConfig();
 
   return NextResponse.json(
     {
@@ -30,8 +32,9 @@ export async function GET() {
         responseTimeMs,
       },
       ai: {
-        provider: process.env.AI_PROVIDER || 'mock',
-        configured: Boolean(process.env.AI_API_KEY),
+        provider: llm.provider,
+        model: llm.model,
+        configured: llm.provider !== 'mock' && llm.apiKey.length > 0,
       },
       system: {
         nodeVersion: process.version,
