@@ -35,6 +35,7 @@ export async function GET() {
         provider: llm.provider,
         model: llm.model,
         configured: llm.provider !== 'mock' && llm.apiKey.length > 0,
+        hasGroqKey: Boolean(process.env.GROQ_API_KEY?.trim()),
       },
       system: {
         nodeVersion: process.version,

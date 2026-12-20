@@ -50,28 +50,35 @@ const DEFAULT_MODELS: Record<LlmProviderName, string> = {
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const OPENAI_API_URL = 'https://api.openai.com/v1/chat/completions';
 
+function cleanEnvValue(value: string | undefined): string {
+  if (!value) return '';
+  return value.trim().replace(/^["']+|["']+$/g, '').trim();
+}
+
 export function resolveLlmConfig(env: NodeJS.ProcessEnv = process.env): LlmConfig {
-  const rawProvider = (env.AI_PROVIDER || '').trim().toLowerCase();
-  const groqKey = (env.GROQ_API_KEY || '').trim();
-  const genericKey = (env.AI_API_KEY || '').trim();
+  const rawProvider = cleanEnvValue(env.AI_PROVIDER).toLowerCase();
+  const groqKey = cleanEnvValue(env.GROQ_API_KEY);
+  const genericKey = cleanEnvValue(env.AI_API_KEY);
 
   let provider: LlmProviderName = 'mock';
-  if (rawProvider === 'groq' || (!rawProvider && groqKey)) {
+  if (rawProvider === 'groq' || rawProvider.includes('groq') || (!rawProvider && groqKey)) {
     provider = 'groq';
   } else if (rawProvider === 'openai') {
     provider = 'openai';
   } else if (rawProvider === 'gemini') {
     provider = 'gemini';
+  } else if (rawProvider !== 'mock' && groqKey) {
+    provider = 'groq';
   }
 
   const apiKey = provider === 'groq' ? groqKey || genericKey : genericKey;
-  const model = (env.AI_MODEL_NAME || '').trim() || DEFAULT_MODELS[provider];
+  const model = cleanEnvValue(env.AI_MODEL_NAME) || DEFAULT_MODELS[provider];
   const baseUrl =
-    (env.AI_BASE_URL || '').trim() ||
+    cleanEnvValue(env.AI_BASE_URL) ||
     (provider === 'groq' ? GROQ_API_URL : provider === 'openai' ? OPENAI_API_URL : '');
 
-  const timeoutMs = Math.max(2000, Number(env.AI_TIMEOUT_MS || 20000));
-  const maxRetries = Math.max(0, Math.min(4, Number(env.AI_MAX_RETRIES || 2)));
+  const timeoutMs = Math.max(2000, Number(cleanEnvValue(env.AI_TIMEOUT_MS) || 20000));
+  const maxRetries = Math.max(0, Math.min(4, Number(cleanEnvValue(env.AI_MAX_RETRIES) || 2)));
 
   return { provider, apiKey, model, baseUrl, timeoutMs, maxRetries };
 }
