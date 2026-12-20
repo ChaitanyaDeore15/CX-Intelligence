@@ -15,7 +15,7 @@
 | `AI_PROVIDER` | No | `mock` | `groq` (recommended), `openai`, `gemini`, or `mock` (local deterministic engine) |
 | `GROQ_API_KEY` | No | `""` | Server-only Groq API key (auto-selects `groq` when set) |
 | `AI_API_KEY` | No | `""` | Server-only API key fallback for `groq`/`openai`/`gemini` |
-| `AI_MODEL_NAME` | No | `llama-3.3-70b-versatile` | Target model name (`llama-3.3-70b-versatile` for Groq) |
+| `AI_MODEL_NAME` | No | `openai/gpt-oss-20b` | Target model name (verified active Groq models include `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`) |
 | `AI_TIMEOUT_MS` | No | `20000` | Per-request LLM timeout in milliseconds |
 | `AI_MAX_RETRIES` | No | `2` | Retries on HTTP 429 / 5xx transient errors |
 | `MAX_FILE_SIZE_BYTES` | No | `26214400` | Max CSV upload size (25 MB) |

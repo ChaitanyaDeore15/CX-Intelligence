@@ -1,201 +1,201 @@
 survey_id,submission_date,net_promoter_score,feedback,product_line,geo_location
-NPS-1,2026-09-01,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-2,2026-09-02,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-3,2026-09-03,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-4,2026-09-04,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-5,2026-09-05,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-6,2026-09-06,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-7,2026-09-07,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-8,2026-09-08,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-9,2026-09-09,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-10,2026-09-10,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-11,2026-09-11,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-12,2026-09-12,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-13,2026-09-13,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-14,2026-09-14,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-15,2026-09-15,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-16,2026-09-16,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-17,2026-09-17,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-18,2026-09-18,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-19,2026-09-19,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-20,2026-09-20,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-21,2026-09-21,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-22,2026-09-22,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-23,2026-09-23,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-24,2026-09-24,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-25,2026-09-25,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-26,2026-09-26,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-27,2026-09-27,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-28,2026-08-31,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-29,2026-09-01,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-30,2026-09-02,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-31,2026-09-03,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-32,2026-09-04,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-33,2026-09-05,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-34,2026-09-06,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-35,2026-09-07,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-36,2026-09-08,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-37,2026-09-09,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-38,2026-09-10,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-39,2026-09-11,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-40,2026-09-12,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-41,2026-09-13,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-42,2026-09-14,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-43,2026-09-15,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-44,2026-09-16,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-45,2026-09-17,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-46,2026-09-18,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-47,2026-09-19,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-48,2026-09-20,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-49,2026-09-21,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-50,2026-09-22,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-51,2026-09-23,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-52,2026-09-24,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-53,2026-09-25,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-54,2026-09-26,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-55,2026-09-27,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-56,2026-08-31,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-57,2026-09-01,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-58,2026-09-02,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-59,2026-09-03,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-60,2026-09-04,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-61,2026-09-05,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-62,2026-09-06,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-63,2026-09-07,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-64,2026-09-08,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-65,2026-09-09,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-66,2026-09-10,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-67,2026-09-11,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-68,2026-09-12,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-69,2026-09-13,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-70,2026-09-14,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-71,2026-09-15,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-72,2026-09-16,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-73,2026-09-17,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-74,2026-09-18,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-75,2026-09-19,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-76,2026-09-20,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-77,2026-09-21,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-78,2026-09-22,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-79,2026-09-23,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-80,2026-09-24,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-81,2026-09-25,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-82,2026-09-26,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-83,2026-09-27,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-84,2026-08-31,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-85,2026-09-01,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-86,2026-09-02,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-87,2026-09-03,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-88,2026-09-04,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-89,2026-09-05,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-90,2026-09-06,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-91,2026-09-07,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-92,2026-09-08,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-93,2026-09-09,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-94,2026-09-10,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-95,2026-09-11,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-96,2026-09-12,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-97,2026-09-13,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-98,2026-09-14,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-99,2026-09-15,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-100,2026-09-16,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-101,2026-09-17,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-102,2026-09-18,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-103,2026-09-19,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-104,2026-09-20,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-105,2026-09-21,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-106,2026-09-22,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-107,2026-09-23,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-108,2026-09-24,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-109,2026-09-25,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-110,2026-09-26,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-111,2026-09-27,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-112,2026-08-31,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-113,2026-09-01,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-114,2026-09-02,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-115,2026-09-03,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-116,2026-09-04,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-117,2026-09-05,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-118,2026-09-06,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-119,2026-09-07,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-120,2026-09-08,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-121,2026-09-09,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-122,2026-09-10,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-123,2026-09-11,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-124,2026-09-12,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-125,2026-09-13,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-126,2026-09-14,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-127,2026-09-15,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-128,2026-09-16,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-129,2026-09-17,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-130,2026-09-18,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-131,2026-09-19,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-132,2026-09-20,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-133,2026-09-21,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-134,2026-09-22,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-135,2026-09-23,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-136,2026-09-24,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-137,2026-09-25,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-138,2026-09-26,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-139,2026-09-27,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-140,2026-08-31,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-141,2026-09-01,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-142,2026-09-02,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-143,2026-09-03,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-144,2026-09-04,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-145,2026-09-05,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-146,2026-09-06,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-147,2026-09-07,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-148,2026-09-08,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-149,2026-09-09,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-150,2026-09-10,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-151,2026-09-11,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-152,2026-09-12,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-153,2026-09-13,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-154,2026-09-14,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-155,2026-09-15,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-156,2026-09-16,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-157,2026-09-17,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-158,2026-09-18,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-159,2026-09-19,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-160,2026-09-20,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-161,2026-09-21,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-162,2026-09-22,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-163,2026-09-23,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-164,2026-09-24,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-165,2026-09-25,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-166,2026-09-26,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-167,2026-09-27,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-168,2026-08-31,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-169,2026-09-01,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-170,2026-09-02,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-171,2026-09-03,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-172,2026-09-04,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-173,2026-09-05,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-174,2026-09-06,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-175,2026-09-07,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-176,2026-09-08,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-177,2026-09-09,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-178,2026-09-10,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-179,2026-09-11,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-180,2026-09-12,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
-NPS-181,2026-09-13,9,"Customer support resolved our integration ticket in under 20 minutes.",Mobile App,EMEA
-NPS-182,2026-09-14,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Analytics Cloud,APAC
-NPS-183,2026-09-15,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Billing Portal,LATAM
-NPS-184,2026-09-16,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Enterprise Suite,North America
-NPS-185,2026-09-17,10,"Automated insights pinpointed our regional drop before our quarterly review.",Mobile App,EMEA
-NPS-186,2026-09-18,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Analytics Cloud,APAC
-NPS-187,2026-09-19,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Billing Portal,LATAM
-NPS-188,2026-09-20,1,"Downtime during month-end close caused major delays across our finance division.",Enterprise Suite,North America
-NPS-189,2026-09-21,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,EMEA
-NPS-190,2026-09-22,10,"The new dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
-NPS-191,2026-09-23,9,"Customer support resolved our integration ticket in under 20 minutes.",Billing Portal,LATAM
-NPS-192,2026-09-24,8,"Overall solid platform, but loading large datasets over 100k rows can be sluggish.",Enterprise Suite,North America
-NPS-193,2026-09-25,4,"Mobile app crashes every time I export a dashboard to PDF. Very frustrating.",Mobile App,EMEA
-NPS-194,2026-09-26,2,"Unexpected invoice charges and no itemized breakdown. Still waiting 4 days for a response.",Analytics Cloud,APAC
-NPS-195,2026-09-27,10,"Automated insights pinpointed our regional drop before our quarterly review.",Billing Portal,LATAM
-NPS-196,2026-08-31,3,"Documentation for the REST API is outdated and code samples contain broken syntax.",Enterprise Suite,North America
-NPS-197,2026-09-01,7,"Works well for day-to-day tracking, minor UI stutter when switching workspaces.",Mobile App,EMEA
-NPS-198,2026-09-02,1,"Downtime during month-end close caused major delays across our finance division.",Analytics Cloud,APAC
-NPS-199,2026-09-03,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
-NPS-200,2026-09-04,10,"The new dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
+NPS-1,2026-09-01,4,"Pricing tier upgrade caused confusing overage charges on our latest bill.",Mobile App,EMEA
+NPS-2,2026-09-02,9,"Great dependable analytics that saved our team five hours every single week.",Enterprise Suite,North America
+NPS-3,2026-09-03,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Mobile App,EMEA
+NPS-4,2026-09-04,10,"Amazing platform with smooth onboarding and fast interactive visualizations.",Billing Portal,LATAM
+NPS-5,2026-09-05,8,"Works well enough for routine check-ins, nothing exceptional to highlight.",Mobile App,LATAM
+NPS-6,2026-09-06,4,"Report downloads hang and time out on datasets over a few hundred rows.",Analytics Cloud,EMEA
+NPS-7,2026-09-07,7,"Average experience so far; team is gradually moving spreadsheets over.",Analytics Cloud,North America
+NPS-8,2026-09-08,8,"Standard capabilities overall; we are still evaluating adoption across teams.",Mobile App,APAC
+NPS-9,2026-09-09,10,"Clean UI, love the automated insights before our executive quarterly review.",Enterprise Suite,North America
+NPS-10,2026-09-10,10,"Great dependable analytics that saved our team five hours every single week.",Enterprise Suite,LATAM
+NPS-11,2026-09-11,4,"Still waiting on a refund for duplicate invoice charges from last month.",Enterprise Suite,APAC
+NPS-12,2026-09-12,9,"Great dependable analytics that saved our team five hours every single week.",Mobile App,North America
+NPS-13,2026-09-13,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Mobile App,North America
+NPS-14,2026-09-14,7,"Used the workspace twice this month to review regional satisfaction scores.",Mobile App,LATAM
+NPS-15,2026-09-15,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Mobile App,North America
+NPS-16,2026-09-16,7,"Standard capabilities overall; we are still evaluating adoption across teams.",Enterprise Suite,North America
+NPS-17,2026-09-17,2,"Still waiting on a refund for duplicate invoice charges from last month.",Analytics Cloud,APAC
+NPS-18,2026-09-18,7,"Standard capabilities overall; we are still evaluating adoption across teams.",Mobile App,LATAM
+NPS-19,2026-09-19,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Enterprise Suite,APAC
+NPS-20,2026-09-20,7,"Standard capabilities overall; we are still evaluating adoption across teams.",Mobile App,North America
+NPS-21,2026-09-21,8,"Used the workspace twice this month to review regional satisfaction scores.",Billing Portal,LATAM
+NPS-22,2026-09-22,9,"Amazing platform with smooth onboarding and fast interactive visualizations.",Billing Portal,North America
+NPS-23,2026-09-23,5,"System freezes whenever we apply more than four filters on large surveys.",Mobile App,EMEA
+NPS-24,2026-09-24,9,"Clean UI, love the automated insights before our executive quarterly review.",Enterprise Suite,LATAM
+NPS-25,2026-09-25,5,"Unexpected downtime during month-end reporting caused major delays for our team.",Mobile App,LATAM
+NPS-26,2026-09-26,1,"Report downloads hang and time out on datasets over a few hundred rows.",Enterprise Suite,LATAM
+NPS-27,2026-09-27,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Mobile App,APAC
+NPS-28,2026-08-31,3,"Dashboard charts freeze and throw 500 error pages when loading regional slices.",Enterprise Suite,North America
+NPS-29,2026-09-01,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Enterprise Suite,LATAM
+NPS-30,2026-09-02,8,"Works well enough for routine check-ins, nothing exceptional to highlight.",Analytics Cloud,LATAM
+NPS-31,2026-09-03,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,APAC
+NPS-32,2026-09-04,5,"Mobile app crashes every time I export a dashboard to PDF during client reviews.",Mobile App,EMEA
+NPS-33,2026-09-05,5,"Dashboard charts freeze and throw 500 error pages when loading regional slices.",Analytics Cloud,APAC
+NPS-34,2026-09-06,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Enterprise Suite,EMEA
+NPS-35,2026-09-07,7,"Standard capabilities overall; we are still evaluating adoption across teams.",Analytics Cloud,LATAM
+NPS-36,2026-09-08,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,APAC
+NPS-37,2026-09-09,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Billing Portal,LATAM
+NPS-38,2026-09-10,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Enterprise Suite,North America
+NPS-39,2026-09-11,10,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Analytics Cloud,EMEA
+NPS-40,2026-09-12,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Enterprise Suite,APAC
+NPS-41,2026-09-13,8,"Works well enough for routine check-ins, nothing exceptional to highlight.",Enterprise Suite,LATAM
+NPS-42,2026-09-14,8,"Average experience so far; team is gradually moving spreadsheets over.",Enterprise Suite,APAC
+NPS-43,2026-09-15,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Mobile App,EMEA
+NPS-44,2026-09-16,10,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,LATAM
+NPS-45,2026-09-17,9,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Billing Portal,North America
+NPS-46,2026-09-18,9,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Enterprise Suite,LATAM
+NPS-47,2026-09-19,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Enterprise Suite,North America
+NPS-48,2026-09-20,9,"Great dependable analytics that saved our team five hours every single week.",Billing Portal,LATAM
+NPS-49,2026-09-21,10,"Great dependable analytics that saved our team five hours every single week.",Enterprise Suite,North America
+NPS-50,2026-09-22,10,"Amazing platform with smooth onboarding and fast interactive visualizations.",Analytics Cloud,EMEA
+NPS-51,2026-09-23,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Analytics Cloud,APAC
+NPS-52,2026-09-24,3,"Dashboard charts freeze and throw 500 error pages when loading regional slices.",Enterprise Suite,EMEA
+NPS-53,2026-09-25,2,"App performance has become slow after the latest update and crashes on iOS.",Billing Portal,EMEA
+NPS-54,2026-09-26,3,"Dashboard charts freeze and throw 500 error pages when loading regional slices.",Enterprise Suite,LATAM
+NPS-55,2026-09-27,5,"System freezes whenever we apply more than four filters on large surveys.",Billing Portal,APAC
+NPS-56,2026-08-31,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Analytics Cloud,APAC
+NPS-57,2026-09-01,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Billing Portal,North America
+NPS-58,2026-09-02,7,"Works well enough for routine check-ins, nothing exceptional to highlight.",Billing Portal,EMEA
+NPS-59,2026-09-03,10,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,LATAM
+NPS-60,2026-09-04,1,"Pricing tier upgrade caused confusing overage charges on our latest bill.",Analytics Cloud,LATAM
+NPS-61,2026-09-05,4,"Unexpected downtime during month-end reporting caused major delays for our team.",Billing Portal,EMEA
+NPS-62,2026-09-06,5,"Frustrating renewal fee surprise and unclear pricing documentation.",Analytics Cloud,EMEA
+NPS-63,2026-09-07,8,"Standard capabilities overall; we are still evaluating adoption across teams.",Enterprise Suite,APAC
+NPS-64,2026-09-08,4,"App performance has become slow after the latest update and crashes on iOS.",Enterprise Suite,LATAM
+NPS-65,2026-09-09,10,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,EMEA
+NPS-66,2026-09-10,8,"Average experience so far; team is gradually moving spreadsheets over.",Enterprise Suite,North America
+NPS-67,2026-09-11,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Analytics Cloud,North America
+NPS-68,2026-09-12,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Mobile App,EMEA
+NPS-69,2026-09-13,1,"Pricing tier upgrade caused confusing overage charges on our latest bill.",Analytics Cloud,EMEA
+NPS-70,2026-09-14,10,"Clean UI, love the automated insights before our executive quarterly review.",Mobile App,North America
+NPS-71,2026-09-15,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Mobile App,North America
+NPS-72,2026-09-16,10,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Enterprise Suite,LATAM
+NPS-73,2026-09-17,9,"Amazing platform with smooth onboarding and fast interactive visualizations.",Billing Portal,LATAM
+NPS-74,2026-09-18,7,"Works well enough for routine check-ins, nothing exceptional to highlight.",Mobile App,North America
+NPS-75,2026-09-19,1,"Mobile app crashes every time I export a dashboard to PDF during client reviews.",Analytics Cloud,EMEA
+NPS-76,2026-09-20,4,"App performance has become slow after the latest update and crashes on iOS.",Analytics Cloud,APAC
+NPS-77,2026-09-21,8,"Acceptable platform for basic survey aggregation and dashboard checks.",Analytics Cloud,APAC
+NPS-78,2026-09-22,10,"Amazing platform with smooth onboarding and fast interactive visualizations.",Enterprise Suite,APAC
+NPS-79,2026-09-23,9,"Great dependable analytics that saved our team five hours every single week.",Enterprise Suite,North America
+NPS-80,2026-09-24,9,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,LATAM
+NPS-81,2026-09-25,2,"Unexpected downtime during month-end reporting caused major delays for our team.",Analytics Cloud,EMEA
+NPS-82,2026-09-26,9,"Clean UI, love the automated insights before our executive quarterly review.",Mobile App,LATAM
+NPS-83,2026-09-27,7,"Average experience so far; team is gradually moving spreadsheets over.",Enterprise Suite,LATAM
+NPS-84,2026-08-31,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Mobile App,APAC
+NPS-85,2026-09-01,8,"Used the workspace twice this month to review regional satisfaction scores.",Enterprise Suite,North America
+NPS-86,2026-09-02,3,"Frequent query timeout errors and sluggish loading across peak business hours.",Billing Portal,EMEA
+NPS-87,2026-09-03,10,"Excellent Salesforce integration and easy CSV setup for our analysts.",Enterprise Suite,North America
+NPS-88,2026-09-04,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Billing Portal,APAC
+NPS-89,2026-09-05,10,"Great dependable analytics that saved our team five hours every single week.",Billing Portal,LATAM
+NPS-90,2026-09-06,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Mobile App,APAC
+NPS-91,2026-09-07,4,"Frustrating renewal fee surprise and unclear pricing documentation.",Mobile App,North America
+NPS-92,2026-09-08,10,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Mobile App,North America
+NPS-93,2026-09-09,9,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,APAC
+NPS-94,2026-09-10,7,"Average experience so far; team is gradually moving spreadsheets over.",Billing Portal,APAC
+NPS-95,2026-09-11,8,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Analytics Cloud,APAC
+NPS-96,2026-09-12,8,"Standard capabilities overall; we are still evaluating adoption across teams.",Enterprise Suite,LATAM
+NPS-97,2026-09-13,10,"Amazing platform with smooth onboarding and fast interactive visualizations.",Enterprise Suite,North America
+NPS-98,2026-09-14,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,LATAM
+NPS-99,2026-09-15,8,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Mobile App,North America
+NPS-100,2026-09-16,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Billing Portal,North America
+NPS-101,2026-09-17,9,"Great dependable analytics that saved our team five hours every single week.",Enterprise Suite,APAC
+NPS-102,2026-09-18,3,"Very sluggish page transitions and repeated crash loops on mobile.",Enterprise Suite,LATAM
+NPS-103,2026-09-19,9,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Analytics Cloud,APAC
+NPS-104,2026-09-20,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Mobile App,LATAM
+NPS-105,2026-09-21,9,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,LATAM
+NPS-106,2026-09-22,10,"Excellent Salesforce integration and easy CSV setup for our analysts.",Mobile App,LATAM
+NPS-107,2026-09-23,3,"System freezes whenever we apply more than four filters on large surveys.",Billing Portal,LATAM
+NPS-108,2026-09-24,7,"Standard capabilities overall; we are still evaluating adoption across teams.",Enterprise Suite,APAC
+NPS-109,2026-09-25,1,"Frequent query timeout errors and sluggish loading across peak business hours.",Mobile App,North America
+NPS-110,2026-09-26,9,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Mobile App,EMEA
+NPS-111,2026-09-27,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Analytics Cloud,EMEA
+NPS-112,2026-08-31,4,"Mobile app crashes every time I export a dashboard to PDF during client reviews.",Enterprise Suite,EMEA
+NPS-113,2026-09-01,7,"Acceptable platform for basic survey aggregation and dashboard checks.",Enterprise Suite,North America
+NPS-114,2026-09-02,8,"Standard capabilities overall; we are still evaluating adoption across teams.",Enterprise Suite,North America
+NPS-115,2026-09-03,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Mobile App,LATAM
+NPS-116,2026-09-04,1,"Unexpected downtime during month-end reporting caused major delays for our team.",Mobile App,APAC
+NPS-117,2026-09-05,9,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Mobile App,APAC
+NPS-118,2026-09-06,9,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,LATAM
+NPS-119,2026-09-07,10,"Great dependable analytics that saved our team five hours every single week.",Enterprise Suite,APAC
+NPS-120,2026-09-08,7,"Works well enough for routine check-ins, nothing exceptional to highlight.",Analytics Cloud,North America
+NPS-121,2026-09-09,9,"Clean UI, love the automated insights before our executive quarterly review.",Mobile App,APAC
+NPS-122,2026-09-10,10,"Great dependable analytics that saved our team five hours every single week.",Analytics Cloud,APAC
+NPS-123,2026-09-11,7,"Standard capabilities overall; we are still evaluating adoption across teams.",Mobile App,LATAM
+NPS-124,2026-09-12,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
+NPS-125,2026-09-13,4,"Dashboard charts freeze and throw 500 error pages when loading regional slices.",Enterprise Suite,EMEA
+NPS-126,2026-09-14,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Billing Portal,North America
+NPS-127,2026-09-15,1,"Pricing tier upgrade caused confusing overage charges on our latest bill.",Billing Portal,North America
+NPS-128,2026-09-16,10,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Mobile App,North America
+NPS-129,2026-09-17,7,"Average experience so far; team is gradually moving spreadsheets over.",Mobile App,LATAM
+NPS-130,2026-09-18,1,"Unexpected billing charges appeared on our monthly invoice without clear breakdown.",Analytics Cloud,LATAM
+NPS-131,2026-09-19,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Mobile App,APAC
+NPS-132,2026-09-20,9,"Clean UI, love the automated insights before our executive quarterly review.",Enterprise Suite,LATAM
+NPS-133,2026-09-21,3,"Unexpected billing charges appeared on our monthly invoice without clear breakdown.",Enterprise Suite,EMEA
+NPS-134,2026-09-22,10,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,LATAM
+NPS-135,2026-09-23,4,"Billing statement is missing itemized details and invoice correction takes too long.",Mobile App,EMEA
+NPS-136,2026-09-24,9,"Great dependable analytics that saved our team five hours every single week.",Analytics Cloud,LATAM
+NPS-137,2026-09-25,8,"Acceptable platform for basic survey aggregation and dashboard checks.",Billing Portal,APAC
+NPS-138,2026-09-26,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,EMEA
+NPS-139,2026-09-27,4,"System freezes whenever we apply more than four filters on large surveys.",Analytics Cloud,LATAM
+NPS-140,2026-08-31,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Billing Portal,EMEA
+NPS-141,2026-09-01,9,"Amazing platform with smooth onboarding and fast interactive visualizations.",Analytics Cloud,APAC
+NPS-142,2026-09-02,1,"App performance has become slow after the latest update and crashes on iOS.",Enterprise Suite,APAC
+NPS-143,2026-09-03,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Billing Portal,EMEA
+NPS-144,2026-09-04,5,"Mobile app crashes every time I export a dashboard to PDF during client reviews.",Mobile App,LATAM
+NPS-145,2026-09-05,9,"Great dependable analytics that saved our team five hours every single week.",Mobile App,North America
+NPS-146,2026-09-06,7,"Works well enough for routine check-ins, nothing exceptional to highlight.",Analytics Cloud,APAC
+NPS-147,2026-09-07,4,"Pricing tier upgrade caused confusing overage charges on our latest bill.",Billing Portal,North America
+NPS-148,2026-09-08,4,"Frequent query timeout errors and sluggish loading across peak business hours.",Billing Portal,EMEA
+NPS-149,2026-09-09,8,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Analytics Cloud,LATAM
+NPS-150,2026-09-10,9,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Enterprise Suite,LATAM
+NPS-151,2026-09-11,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Enterprise Suite,LATAM
+NPS-152,2026-09-12,10,"Amazing platform with smooth onboarding and fast interactive visualizations.",Mobile App,North America
+NPS-153,2026-09-13,4,"Frequent query timeout errors and sluggish loading across peak business hours.",Enterprise Suite,LATAM
+NPS-154,2026-09-14,3,"Frustrating renewal fee surprise and unclear pricing documentation.",Analytics Cloud,APAC
+NPS-155,2026-09-15,9,"Clean UI, love the automated insights before our executive quarterly review.",Mobile App,North America
+NPS-156,2026-09-16,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Mobile App,EMEA
+NPS-157,2026-09-17,9,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Enterprise Suite,APAC
+NPS-158,2026-09-18,7,"Works well enough for routine check-ins, nothing exceptional to highlight.",Billing Portal,APAC
+NPS-159,2026-09-19,1,"Unexpected downtime during month-end reporting caused major delays for our team.",Mobile App,APAC
+NPS-160,2026-09-20,9,"Clean UI, love the automated insights before our executive quarterly review.",Mobile App,North America
+NPS-161,2026-09-21,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Enterprise Suite,LATAM
+NPS-162,2026-09-22,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,EMEA
+NPS-163,2026-09-23,8,"Standard capabilities overall; we are still evaluating adoption across teams.",Billing Portal,APAC
+NPS-164,2026-09-24,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,LATAM
+NPS-165,2026-09-25,9,"Amazing platform with smooth onboarding and fast interactive visualizations.",Mobile App,APAC
+NPS-166,2026-09-26,5,"Dashboard charts freeze and throw 500 error pages when loading regional slices.",Analytics Cloud,APAC
+NPS-167,2026-09-27,9,"Great dependable analytics that saved our team five hours every single week.",Billing Portal,EMEA
+NPS-168,2026-08-31,2,"App performance has become slow after the latest update and crashes on iOS.",Mobile App,APAC
+NPS-169,2026-09-01,7,"Used the workspace twice this month to review regional satisfaction scores.",Billing Portal,APAC
+NPS-170,2026-09-02,8,"Standard capabilities overall; we are still evaluating adoption across teams.",Mobile App,APAC
+NPS-171,2026-09-03,9,"Excellent Salesforce integration and easy CSV setup for our analysts.",Enterprise Suite,EMEA
+NPS-172,2026-09-04,10,"Customer support resolved our ticket in under 20 minutes — very helpful agent!",Billing Portal,North America
+NPS-173,2026-09-05,9,"Amazing platform with smooth onboarding and fast interactive visualizations.",Billing Portal,EMEA
+NPS-174,2026-09-06,7,"Acceptable platform for basic survey aggregation and dashboard checks.",Billing Portal,LATAM
+NPS-175,2026-09-07,9,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,LATAM
+NPS-176,2026-09-08,7,"Solid core tool for quarterly tracking, gets the reporting done adequately.",Mobile App,LATAM
+NPS-177,2026-09-09,1,"Unexpected billing charges appeared on our monthly invoice without clear breakdown.",Analytics Cloud,APAC
+NPS-178,2026-09-10,9,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Billing Portal,North America
+NPS-179,2026-09-11,10,"Phenomenal workflow efficiency and our account manager is exceptionally proactive.",Enterprise Suite,North America
+NPS-180,2026-09-12,5,"Unexpected billing charges appeared on our monthly invoice without clear breakdown.",Enterprise Suite,EMEA
+NPS-181,2026-09-13,7,"Acceptable platform for basic survey aggregation and dashboard checks.",Billing Portal,APAC
+NPS-182,2026-09-14,7,"Used the workspace twice this month to review regional satisfaction scores.",Billing Portal,APAC
+NPS-183,2026-09-15,10,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Enterprise Suite,North America
+NPS-184,2026-09-16,1,"Report downloads hang and time out on datasets over a few hundred rows.",Billing Portal,North America
+NPS-185,2026-09-17,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Analytics Cloud,LATAM
+NPS-186,2026-09-18,9,"Clean UI, love the automated insights before our executive quarterly review.",Billing Portal,North America
+NPS-187,2026-09-19,1,"App performance has become slow after the latest update and crashes on iOS.",Billing Portal,EMEA
+NPS-188,2026-09-20,2,"System freezes whenever we apply more than four filters on large surveys.",Analytics Cloud,APAC
+NPS-189,2026-09-21,8,"Average experience so far; team is gradually moving spreadsheets over.",Billing Portal,APAC
+NPS-190,2026-09-22,9,"The intuitive dashboard layout makes segment tracking effortless for our team.",Enterprise Suite,North America
+NPS-191,2026-09-23,1,"App performance has become slow after the latest update and crashes on iOS.",Analytics Cloud,EMEA
+NPS-192,2026-09-24,10,"Best CX reporting tool we have used — fast, intuitive, and accurate.",Mobile App,LATAM
+NPS-193,2026-09-25,8,"Used the workspace twice this month to review regional satisfaction scores.",Billing Portal,North America
+NPS-194,2026-09-26,7,"Standard capabilities overall; we are still evaluating adoption across teams.",Analytics Cloud,APAC
+NPS-195,2026-09-27,2,"Still waiting on a refund for duplicate invoice charges from last month.",Billing Portal,North America
+NPS-196,2026-08-31,10,"The intuitive dashboard layout makes segment tracking effortless for our team.",Billing Portal,LATAM
+NPS-197,2026-09-01,9,"Great dependable analytics that saved our team five hours every single week.",Enterprise Suite,APAC
+NPS-198,2026-09-02,8,"Works well enough for routine check-ins, nothing exceptional to highlight.",Enterprise Suite,LATAM
+NPS-199,2026-09-03,3,"Dashboard charts freeze and throw 500 error pages when loading regional slices.",Enterprise Suite,EMEA
+NPS-200,2026-09-04,8,"Average experience so far; team is gradually moving spreadsheets over.",Analytics Cloud,LATAM

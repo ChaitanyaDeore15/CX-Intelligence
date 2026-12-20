@@ -154,3 +154,53 @@ export const MIN_STATISTICAL_SAMPLE_SIZE = 30;
 export function isSampleReliable(sampleSize: number): boolean {
   return sampleSize >= MIN_STATISTICAL_SAMPLE_SIZE;
 }
+
+export interface ScoreDistributionBucket {
+  score: number;
+  count: number;
+  pct: number;
+}
+
+/**
+ * Exact per-score response distribution for NPS (0–10).
+ */
+export function computeNpsDistribution(
+  scores: (number | null | undefined)[]
+): ScoreDistributionBucket[] {
+  const valid = scores.filter(
+    (s): s is number => typeof s === 'number' && !isNaN(s) && s >= 0 && s <= 10 && Number.isInteger(s)
+  );
+  const total = valid.length;
+  const counts = new Array<number>(11).fill(0);
+  for (const s of valid) counts[s]++;
+
+  return counts.map((count, score) => ({
+    score,
+    count,
+    pct: total > 0 ? Number(((count / total) * 100).toFixed(1)) : 0,
+  }));
+}
+
+/**
+ * Exact per-score response distribution for CSAT (default 1–5).
+ */
+export function computeCsatDistribution(
+  scores: (number | null | undefined)[],
+  minScale = 1,
+  maxScale = 5
+): ScoreDistributionBucket[] {
+  const valid = scores.filter(
+    (s): s is number => typeof s === 'number' && !isNaN(s) && s >= minScale && s <= maxScale && Number.isInteger(s)
+  );
+  const total = valid.length;
+  const buckets: ScoreDistributionBucket[] = [];
+  for (let score = minScale; score <= maxScale; score++) {
+    const count = valid.filter((s) => s === score).length;
+    buckets.push({
+      score,
+      count,
+      pct: total > 0 ? Number(((count / total) * 100).toFixed(1)) : 0,
+    });
+  }
+  return buckets;
+}

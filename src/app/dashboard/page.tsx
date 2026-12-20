@@ -11,11 +11,15 @@ import {
   MessageSquare,
   Filter,
   RefreshCw,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
   LineChart,
   Line,
+  BarChart,
+  Bar,
+  Cell,
   XAxis,
   YAxis,
   Tooltip,
@@ -288,6 +292,31 @@ export default function DashboardPage() {
         />
       </div>
 
+      {/* Worst Segment / Region Callout */}
+      {analyticsData?.worstSegment && (
+        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+            <div className="text-xs">
+              <div className="font-bold text-rose-900">
+                Greatest Dissatisfaction: {analyticsData.worstSegment.dimension} — {analyticsData.worstSegment.segmentValue}
+              </div>
+              <p className="text-rose-800 mt-0.5">
+                NPS <strong>{analyticsData.worstSegment.npsScore ?? 'N/A'}</strong>
+                {analyticsData.worstSegment.npsGapVsBaseline !== null && (
+                  <> ({analyticsData.worstSegment.npsGapVsBaseline} pts vs baseline)</>
+                )} · CSAT <strong>{analyticsData.worstSegment.csatScorePct ?? 'N/A'}%</strong> ·{' '}
+                {analyticsData.worstSegment.detractorCount} detractors across n={analyticsData.worstSegment.totalResponses} responses
+                {!analyticsData.worstSegment.isReliable && ' (Small sample N < 30)'}
+              </p>
+            </div>
+          </div>
+          <a href="/segments" className="text-xs font-semibold text-rose-700 hover:underline shrink-0">
+            Compare Segments &rarr;
+          </a>
+        </div>
+      )}
+
       {/* Time Series Trend Chart */}
       {trendChartData.length > 0 && (
         <Card className="p-6">
@@ -438,6 +467,61 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Exact Score Response Distribution Histograms */}
+      {analyticsData?.scoreDistributions && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="p-5">
+            <h3 className="font-bold text-slate-900 text-sm">NPS Response Distribution (0–10)</h3>
+            <p className="text-[11px] text-slate-500 mb-3">Exact response count per score (red: detractors, amber: passives, green: promoters)</p>
+            <div className="h-56 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={analyticsData.scoreDistributions.nps}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                  <XAxis dataKey="score" stroke="#94a3b8" fontSize={11} />
+                  <YAxis stroke="#94a3b8" fontSize={11} allowDecimals={false} />
+                  <Tooltip
+                    formatter={(value: any, _name: any, item: any) => [`${value} responses (${item.payload.pct}%)`, `Score ${item.payload.score}`]}
+                  />
+                  <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+                    {analyticsData.scoreDistributions.nps.map((entry: any) => (
+                      <Cell
+                        key={`nps-${entry.score}`}
+                        fill={entry.score >= 9 ? '#10b981' : entry.score >= 7 ? '#f59e0b' : '#f43f5e'}
+                      />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+
+          <Card className="p-5">
+            <h3 className="font-bold text-slate-900 text-sm">CSAT Response Distribution (1–5)</h3>
+            <p className="text-[11px] text-slate-500 mb-3">Exact response count per rating (red: dissatisfied, gray: neutral, indigo: satisfied)</p>
+            <div className="h-56 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={analyticsData.scoreDistributions.csat}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                  <XAxis dataKey="score" stroke="#94a3b8" fontSize={11} />
+                  <YAxis stroke="#94a3b8" fontSize={11} allowDecimals={false} />
+                  <Tooltip
+                    formatter={(value: any, _name: any, item: any) => [`${value} responses (${item.payload.pct}%)`, `Rating ${item.payload.score}`]}
+                  />
+                  <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+                    {analyticsData.scoreDistributions.csat.map((entry: any) => (
+                      <Cell
+                        key={`csat-${entry.score}`}
+                        fill={entry.score >= 4 ? '#6366f1' : entry.score === 3 ? '#94a3b8' : '#f43f5e'}
+                      />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { calculateNps, calculateCsat } from '@/lib/metrics';
+import { calculateNps, calculateCsat, computeNpsDistribution, computeCsatDistribution } from '@/lib/metrics';
 import { computeWeeklyTrends, computeMonthlyTrends, computeSegmentMetrics } from '@/lib/analytics';
+import { identifyWorstSegment } from '@/lib/executive-summary';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,6 +70,8 @@ export async function GET(
 
     const nps = calculateNps(responses.map((r) => r.npsScore));
     const csat = calculateCsat(responses.map((r) => r.csatScore));
+    const npsDistribution = computeNpsDistribution(responses.map((r) => r.npsScore));
+    const csatDistribution = computeCsatDistribution(responses.map((r) => r.csatScore));
     const commentCount = responses.filter((r) => Boolean(r.commentText)).length;
 
     const productSegments = computeSegmentMetrics(
@@ -79,6 +82,12 @@ export async function GET(
     );
     const tierSegments = computeSegmentMetrics(
       responses.map((r) => ({ npsScore: r.npsScore, csatScore: r.csatScore, segmentVal: r.customerType }))
+    );
+    const { worstSegment, worstRegion } = identifyWorstSegment(
+      productSegments,
+      regionSegments,
+      tierSegments,
+      nps.npsScore
     );
 
     const trendInput = responses.map((r) => ({
@@ -104,6 +113,12 @@ export async function GET(
         granularity,
         nps,
         csat,
+        scoreDistributions: {
+          nps: npsDistribution,
+          csat: csatDistribution,
+        },
+        worstSegment,
+        worstRegion,
         commentCount,
         trends,
         segments: {

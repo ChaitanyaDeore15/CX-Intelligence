@@ -41,7 +41,7 @@ export interface StructuredLlmError {
 }
 
 const DEFAULT_MODELS: Record<LlmProviderName, string> = {
-  groq: 'llama-3.3-70b-versatile',
+  groq: 'openai/gpt-oss-20b',
   openai: 'gpt-4o-mini',
   gemini: 'gemini-1.5-flash',
   mock: 'deterministic-local-v1',

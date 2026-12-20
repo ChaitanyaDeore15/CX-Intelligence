@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
-import { Sparkles, Quote } from 'lucide-react';
+import { Sparkles, Quote, AlertTriangle, FileText } from 'lucide-react';
 
 export default function InsightsPage() {
   const [datasets, setDatasets] = useState<any[]>([]);
@@ -13,6 +13,7 @@ export default function InsightsPage() {
   const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [insights, setInsights] = useState<any[]>([]);
+  const [brief, setBrief] = useState<any>(null);
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [strengthFilter, setStrengthFilter] = useState('ALL');
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
@@ -33,12 +34,13 @@ export default function InsightsPage() {
   const loadInsights = () => {
     if (!selectedDatasetId) return;
     setLoading(true);
-    fetch(`/api/datasets/${selectedDatasetId}/insights`)
-      .then((res) => res.json())
-      .then((res) => {
-        if (res.success && res.data) {
-          setInsights(res.data);
-        }
+    Promise.all([
+      fetch(`/api/datasets/${selectedDatasetId}/insights`).then((r) => r.json()),
+      fetch(`/api/datasets/${selectedDatasetId}/executive-summary`).then((r) => r.json()),
+    ])
+      .then(([insRes, briefRes]) => {
+        if (insRes.success && insRes.data) setInsights(insRes.data);
+        if (briefRes.success && briefRes.data) setBrief(briefRes.data);
       })
       .finally(() => setLoading(false));
   };
@@ -59,7 +61,7 @@ export default function InsightsPage() {
       const data = await res.json();
       if (data.success) {
         setStatusNotice(
-          `Generated ${data.data.insightsCount} evidence-verified insights using ${data.data.usedLlm ? `LLM (${data.data.modelName})` : 'deterministic insights fallback'}.`
+          `Generated ${data.data.insightsCount} evidence-verified recommendations using ${data.data.usedLlm ? `Groq/LLM (${data.data.modelName})` : 'deterministic executive engine'}.`
         );
         loadInsights();
       } else {
@@ -82,9 +84,9 @@ export default function InsightsPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">AI-Generated CX Insights</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Executive Summary & AI Insights</h1>
           <p className="text-xs text-slate-500 mt-1">
-            Grounded, ranked strategic findings answering &ldquo;Why did scores change and what should we investigate next?&rdquo;
+            Top 3 dissatisfaction drivers, worst-performing segment/region, and evidence-backed business recommendations.
           </p>
         </div>
 
@@ -98,7 +100,7 @@ export default function InsightsPage() {
             >
               {datasets.map((d) => (
                 <option key={d.id} value={d.id}>
-                  {d.name} ({d.totalRows} rows)
+                  {d.name} ({d.validRows} rows)
                 </option>
               ))}
             </select>
@@ -117,47 +119,113 @@ export default function InsightsPage() {
 
       {statusNotice && <Alert variant="success">{statusNotice}</Alert>}
 
+      {/* Deterministic Executive Summary Panel */}
+      {brief && (
+        <div className="space-y-4">
+          <Card className="p-6 bg-slate-900 text-white border-0">
+            <div className="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+              <FileText className="h-4 w-4" />
+              <span>Executive Summary</span>
+            </div>
+            <p className="text-sm text-slate-100 mt-2.5 leading-relaxed">{brief.executiveSummary}</p>
+            {brief.worstSegment && (
+              <div className="mt-4 inline-flex items-center gap-2 bg-rose-500/20 border border-rose-400/40 text-rose-100 px-3 py-1.5 rounded-lg text-xs">
+                <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
+                <span>
+                  Greatest Dissatisfaction: <strong>{brief.worstSegment.dimension}: {brief.worstSegment.segmentValue}</strong> (NPS{' '}
+                  {brief.worstSegment.npsScore ?? 'N/A'}, CSAT {brief.worstSegment.csatScorePct ?? 'N/A'}%, n={brief.worstSegment.totalResponses})
+                </span>
+              </div>
+            )}
+          </Card>
+
+          {/* Top 3 Drivers of Customer Dissatisfaction */}
+          {brief.topDissatisfactionDrivers && brief.topDissatisfactionDrivers.length > 0 && (
+            <div>
+              <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
+                Top 3 Drivers of Customer Dissatisfaction (Open-Text Feedback)
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {brief.topDissatisfactionDrivers.map((d: any) => (
+                  <Card key={d.name} className="p-5 border-t-4 border-t-rose-500 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-bold font-mono text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                        DRIVER #{d.rank}
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-500">{d.detractorSharePct}% of detractors</span>
+                    </div>
+                    <h3 className="text-sm font-bold text-slate-900">{d.name}</h3>
+                    <div className="grid grid-cols-3 gap-1.5 text-[11px] font-mono">
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-[9px] text-slate-400">DETRACT.</span>
+                        <strong className="text-rose-600">{d.detractorCount}</strong>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-[9px] text-slate-400">NPS</span>
+                        <strong>{d.npsScore ?? 'N/A'}</strong>
+                      </div>
+                      <div className="bg-slate-50 p-2 rounded">
+                        <span className="block text-[9px] text-slate-400">AVG CSAT</span>
+                        <strong>{d.avgCsat ?? 'N/A'}</strong>
+                      </div>
+                    </div>
+                    {d.representativeQuotes?.[0] && (
+                      <p className="text-[11px] text-slate-600 italic border-l-2 border-slate-200 pl-2">
+                        &ldquo;{d.representativeQuotes[0].excerpt}&rdquo;
+                      </p>
+                    )}
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {insights.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <select
-            aria-label="Filter by category"
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700"
-          >
-            <option value="ALL">All Categories</option>
-            <option value="PRODUCT_GAP">Product Gap</option>
-            <option value="SERVICE_ISSUE">Service Issue</option>
-            <option value="CHURN_RISK">Churn Risk</option>
-            <option value="POSITIVE_HIGHLIGHT">Positive Highlight</option>
-          </select>
-          <select
-            aria-label="Filter by evidence strength"
-            value={strengthFilter}
-            onChange={(e) => setStrengthFilter(e.target.value)}
-            className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700"
-          >
-            <option value="ALL">All Evidence Strengths</option>
-            <option value="STRONG">Strong</option>
-            <option value="MODERATE">Moderate</option>
-            <option value="PRELIMINARY">Preliminary</option>
-          </select>
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
+            Evidence-Backed Business Recommendations
+          </h2>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <select
+              aria-label="Filter by category"
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+              className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700"
+            >
+              <option value="ALL">All Categories</option>
+              <option value="PRODUCT_GAP">Product Gap</option>
+              <option value="SERVICE_ISSUE">Service Issue</option>
+              <option value="CHURN_RISK">Churn Risk</option>
+              <option value="POSITIVE_HIGHLIGHT">Positive Highlight</option>
+            </select>
+            <select
+              aria-label="Filter by evidence strength"
+              value={strengthFilter}
+              onChange={(e) => setStrengthFilter(e.target.value)}
+              className="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700"
+            >
+              <option value="ALL">All Evidence Strengths</option>
+              <option value="STRONG">Strong</option>
+              <option value="MODERATE">Moderate</option>
+              <option value="PRELIMINARY">Preliminary</option>
+            </select>
+          </div>
         </div>
       )}
 
       <div className="space-y-4">
         {filteredInsights.map((insight) => (
           <Card key={insight.id} className="p-6 border-l-4 border-l-indigo-600">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
-                  PRIORITY #{insight.impactRank}
-                </span>
-                <Badge variant={insight.evidenceStrength === 'STRONG' ? 'success' : 'info'}>
-                  Evidence: {insight.evidenceStrength}
-                </Badge>
-                <span className="text-xs text-slate-400 font-medium">Category: {insight.category}</span>
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                PRIORITY #{insight.impactRank}
+              </span>
+              <Badge variant={insight.evidenceStrength === 'STRONG' ? 'success' : 'info'}>
+                Evidence: {insight.evidenceStrength}
+              </Badge>
+              <span className="text-xs text-slate-400 font-medium">Category: {insight.category}</span>
             </div>
 
             <h3 className="text-base font-bold text-slate-900 mt-3">{insight.title}</h3>
@@ -212,11 +280,11 @@ export default function InsightsPage() {
           <Card className="p-12 text-center text-slate-500 space-y-3">
             <Sparkles className="h-8 w-8 text-slate-300 mx-auto" />
             <h4 className="font-semibold text-slate-800">
-              {insights.length === 0 ? 'No Insights Generated Yet' : 'No Insights Match Active Filters'}
+              {insights.length === 0 ? 'No Persisted Recommendations Yet' : 'No Insights Match Active Filters'}
             </h4>
             <p className="text-xs max-w-sm mx-auto">
               {insights.length === 0
-                ? 'Click “Generate Fresh Insights” to analyze the selected dataset and extract actionable findings.'
+                ? 'Click “Generate Fresh Insights” to persist 3 evidence-backed recommendations for this dataset.'
                 : 'Try resetting the category or evidence strength filter.'}
             </p>
           </Card>

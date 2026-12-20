@@ -10,7 +10,7 @@ import { computeMonthlyTrends, computeSegmentMetrics } from '../src/lib/analytic
 const MOCK_GROQ_CONFIG = {
   provider: 'groq' as const,
   apiKey: 'gsk_test_mock_key',
-  model: 'llama-3.3-70b-versatile',
+  model: 'openai/gpt-oss-20b',
   baseUrl: 'https://api.groq.com/openai/v1/chat/completions',
   timeoutMs: 5000,
   maxRetries: 1,
@@ -24,7 +24,7 @@ describe('Groq LLM Service Client', () => {
   it('auto-selects Groq when GROQ_API_KEY is present', () => {
     const cfg = resolveLlmConfig({ GROQ_API_KEY: 'gsk_example' } as NodeJS.ProcessEnv);
     expect(cfg.provider).toBe('groq');
-    expect(cfg.model).toBe('llama-3.3-70b-versatile');
+    expect(cfg.model).toBe('openai/gpt-oss-20b');
     expect(cfg.baseUrl).toBe('https://api.groq.com/openai/v1/chat/completions');
     expect(cfg.apiKey).toBe('gsk_example');
   });
@@ -151,7 +151,7 @@ describe('Groq-Wired Sentiment, Themes & Insights Guardrails', () => {
     expect(sentBody).not.toContain('555-123-4567');
     expect(sentBody).toContain('[REDACTED_EMAIL]');
     expect(out.usedLlm).toBe(true);
-    expect(out.results.find((r) => r.id === 'c1')?.modelName).toBe('groq:llama-3.3-70b-versatile');
+    expect(out.results.find((r) => r.id === 'c1')?.modelName).toBe('groq:openai/gpt-oss-20b');
     // c2 omitted by LLM -> deterministic fallback fills it cleanly
     expect(out.results.find((r) => r.id === 'c2')?.sentiment).toBe('POSITIVE');
     expect(out.results.find((r) => r.id === 'c2')?.modelName).toBe('cx-nlp-engine-v1');

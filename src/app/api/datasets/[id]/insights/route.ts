@@ -4,6 +4,7 @@ import { calculateNps, calculateCsat } from '@/lib/metrics';
 import { computeWeeklyTrends, computeSegmentMetrics } from '@/lib/analytics';
 import { extractSemanticThemes } from '@/lib/themes';
 import { generateInsightsWithLlm } from '@/lib/insights';
+import { buildExecutiveBrief } from '@/lib/executive-summary';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,7 +58,7 @@ export async function POST(
 
     const themes = extractSemanticThemes(commentsForThemes);
 
-    const { insights: generated, usedLlm, modelName } = await generateInsightsWithLlm({
+    const llmResult = await generateInsightsWithLlm({
       datasetId: id,
       overallNps,
       overallCsat,
@@ -68,6 +69,31 @@ export async function POST(
       themes,
       sampleResponses: responses.filter((r): r is typeof r & { commentText: string } => Boolean(r.commentText)),
     });
+
+    const brief = buildExecutiveBrief(responses, productSegments, regionSegments, tierSegments, themes);
+    const usedLlm = llmResult.usedLlm;
+    const modelName = llmResult.modelName;
+
+    // Guarantee 3 evidence-backed recommendations even when LLM isn't configured or returns fewer
+    const generated =
+      llmResult.insights.length >= 3
+        ? llmResult.insights
+        : brief.recommendations.map((rec) => ({
+            title: rec.title,
+            summary: rec.summary,
+            category: rec.category,
+            impactRank: rec.priority,
+            evidenceStrength: rec.evidenceStrength,
+            metricImpact: {
+              affectedSegment: rec.targetScope,
+              sampleCount: rec.supportingEvidences.length,
+            },
+            segmentScope: rec.targetScope,
+            recommendation: rec.recommendation,
+            suggestedAction: rec.suggestedAction,
+            limitations: rec.limitations,
+            supportingEvidences: rec.supportingEvidences,
+          }));
 
     // Clean old generated insights for this dataset
     await prisma.generatedInsight.deleteMany({
