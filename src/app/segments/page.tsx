@@ -148,32 +148,32 @@ export default function SegmentsPage() {
       {(worstSegment || worstRegion) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {worstSegment && (
-            <Card className="p-5 border-l-4 border-l-rose-500 bg-rose-50/40">
+            <div className="rounded-xl border border-rose-200 border-l-4 border-l-rose-500 bg-rose-50 p-5 shadow-sm">
               <div className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
                 Greatest Overall Dissatisfaction
               </div>
               <div className="text-lg font-bold text-slate-900 mt-1">
                 {worstSegment.dimension}: {worstSegment.segmentValue}
               </div>
-              <div className="text-xs text-slate-600 mt-1">
+              <div className="text-xs text-slate-700 mt-1">
                 NPS <strong className="text-rose-700">{worstSegment.npsScore ?? 'N/A'}</strong>
                 {worstSegment.npsGapVsBaseline !== null && <> ({worstSegment.npsGapVsBaseline} pts vs baseline)</>} · CSAT{' '}
                 <strong>{worstSegment.csatScorePct ?? 'N/A'}%</strong> · {worstSegment.detractorCount} detractors (n={worstSegment.totalResponses})
               </div>
-            </Card>
+            </div>
           )}
           {worstRegion && (
-            <Card className="p-5 border-l-4 border-l-amber-500 bg-amber-50/40">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+            <div className="rounded-xl border border-amber-200 border-l-4 border-l-amber-500 bg-amber-50 p-5 shadow-sm">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
                 Most Dissatisfied Region
               </div>
               <div className="text-lg font-bold text-slate-900 mt-1">{worstRegion.segmentValue}</div>
-              <div className="text-xs text-slate-600 mt-1">
+              <div className="text-xs text-slate-700 mt-1">
                 NPS <strong className="text-amber-800">{worstRegion.npsScore ?? 'N/A'}</strong>
                 {worstRegion.npsGapVsBaseline !== null && <> ({worstRegion.npsGapVsBaseline} pts vs baseline)</>} · CSAT{' '}
                 <strong>{worstRegion.csatScorePct ?? 'N/A'}%</strong> · {worstRegion.detractorCount} detractors (n={worstRegion.totalResponses})
               </div>
-            </Card>
+            </div>
           )}
         </div>
       )}

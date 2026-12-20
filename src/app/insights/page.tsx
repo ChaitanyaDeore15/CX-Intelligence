@@ -122,22 +122,22 @@ export default function InsightsPage() {
       {/* Deterministic Executive Summary Panel */}
       {brief && (
         <div className="space-y-4">
-          <Card className="p-6 bg-slate-900 text-white border-0">
+          <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 text-white shadow-md">
             <div className="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider">
               <FileText className="h-4 w-4" />
               <span>Executive Summary</span>
             </div>
             <p className="text-sm text-slate-100 mt-2.5 leading-relaxed">{brief.executiveSummary}</p>
             {brief.worstSegment && (
-              <div className="mt-4 inline-flex items-center gap-2 bg-rose-500/20 border border-rose-400/40 text-rose-100 px-3 py-1.5 rounded-lg text-xs">
-                <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
+              <div className="mt-4 inline-flex items-center gap-2 bg-rose-500/20 border border-rose-400/50 text-rose-100 px-3 py-1.5 rounded-lg text-xs">
+                <AlertTriangle className="h-3.5 w-3.5 text-rose-300 shrink-0" />
                 <span>
                   Greatest Dissatisfaction: <strong>{brief.worstSegment.dimension}: {brief.worstSegment.segmentValue}</strong> (NPS{' '}
                   {brief.worstSegment.npsScore ?? 'N/A'}, CSAT {brief.worstSegment.csatScorePct ?? 'N/A'}%, n={brief.worstSegment.totalResponses})
                 </span>
               </div>
             )}
-          </Card>
+          </div>
 
           {/* Top 3 Drivers of Customer Dissatisfaction */}
           {brief.topDissatisfactionDrivers && brief.topDissatisfactionDrivers.length > 0 && (
