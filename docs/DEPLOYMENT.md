@@ -1,53 +1,78 @@
-# CX Intelligence — Deployment & Environment Guide
+# CX Intelligence — Deployment & Launch Runbook
 
 ## 1. Prerequisites
-- Node.js >= 20.x (Detected v22.13.0)
+- Node.js >= 20.x (tested on v22.13.0)
+- PostgreSQL 16+ (local Docker, Render PostgreSQL, Neon, or Supabase)
 - npm >= 10.x
-- Git
 
 ## 2. Environment Variables (`.env.example`)
-```env
-# Application
-PORT=3000
-NODE_ENV=development
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `DATABASE_URL` | Yes | — | PostgreSQL connection string (append `?sslmode=require` on Render/Neon) |
+| `PORT` | No | `3000` | Server port |
+| `NODE_ENV` | No | `production` | Runtime environment |
+| `NEXT_PUBLIC_APP_URL` | No | `http://localhost:3000` | Canonical application URL |
+| `AI_PROVIDER` | No | `mock` | `mock`, `gemini`, `openai`, or `anthropic` |
+| `AI_API_KEY` | No | `""` | Server-only API key (never exposed to browser) |
+| `AI_MODEL_NAME` | No | `gemini-1.5-flash` | Target model name |
+| `MAX_FILE_SIZE_BYTES` | No | `26214400` | Max CSV upload size (25 MB) |
+| `MAX_ROW_COUNT` | No | `10000` | Max CSV rows per dataset |
 
-# Database
-# For local SQLite development (zero external dependencies):
-DATABASE_URL="file:./dev.db"
-# For production PostgreSQL:
-# DATABASE_URL="postgresql://cx_user:cx_password@localhost:5432/cx_intelligence?schema=public"
-
-# AI Provider Configuration (Optional for deterministic operation, required for cloud AI)
-AI_PROVIDER="mock" # Options: mock, openai, gemini, anthropic
-AI_API_KEY=""
-AI_MODEL_NAME="gemini-1.5-flash"
-
-# File Upload Constraints
-MAX_FILE_SIZE_BYTES=26214400 # 25MB
-MAX_ROW_COUNT=10000
-```
-
-## 3. Local Development Runbook
+## 3. Option A: Local Development
 ```bash
-# 1. Install dependencies
 npm install
-
-# 2. Set up database and generate Prisma Client
+cp .env.example .env   # set DATABASE_URL to your PostgreSQL instance
 npx prisma db push
-
-# 3. Seed sample demonstration datasets
 npm run db:seed
-
-# 4. Start Next.js development server
 npm run dev
-
-# 5. Run automated test suite
-npm run test
 ```
 
-## 4. Production Build & Verification
+## 4. Option B: Reproducible Docker Deployment
 ```bash
-npm run build
-npm run start
+# Start PostgreSQL 16 and the production Next.js container
+docker compose up --build -d
+
+# Inspect health check
+curl http://localhost:3000/api/health
 ```
+The container runs as non-root user `nextjs`, pushes the Prisma schema on startup, and includes an HTTP `HEALTHCHECK` against `/api/health`.
+
+## 5. Option C: Vercel + Render PostgreSQL (Current Live Setup)
+- **Database**: Render PostgreSQL (`?sslmode=require`)
+- **Web App**: Vercel connected to `main` branch of `ChaitanyaDeore15/CX-Intelligence`
+  - Env var: `DATABASE_URL` = External Database URL ending in `?sslmode=require`
+  - Env var: `AI_PROVIDER` = `mock` (or configured provider with `AI_API_KEY`)
+- **Build Command**: `npx prisma generate && next build`
+
+## 6. Database Migrations & Backup Procedures
+- **Schema sync (dev/initial)**: `npx prisma db push`
+- **Version-controlled production migrations**:
+  ```bash
+  npx prisma migrate dev --name <change_name>
+  npx prisma migrate deploy
+  ```
+- **Manual Backup (PostgreSQL)**:
+  ```bash
+  pg_dump "$DATABASE_URL" --format=custom --file="backup_$(date +%Y%m%d).dump"
+  ```
+- **Restore**:
+  ```bash
+  pg_restore --clean --if-exists --dbname="$DATABASE_URL" backup_YYYYMMDD.dump
+  ```
+
+## 7. Health Monitoring & Operational Logging
+- **Health endpoint**: `GET /api/health` returns `200` (`healthy`) or `503` (`degraded`) with DB connectivity, latency (`responseTimeMs`), uptime, AI provider mode, and heap memory usage — never exposes credentials or stack traces.
+- **Structured logs**: `src/lib/logger.ts` emits JSON logs with automatic redaction of `commentText`, `csvText`, `apiKey`, `DATABASE_URL`, and `authorization`.
+
+## 8. Final Release Checklist
+- [x] `npm run typecheck` passes with zero errors
+- [x] `npm run test` passes (9 test files, 43/43 tests)
+- [x] `npm run build` succeeds cleanly for all routes
+- [x] Security headers enabled in `next.config.mjs` (HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`)
+- [x] CSV formula-injection protection verified (CWE-1236)
+- [x] Executive PDF 1.4 generation verified (header, xref, multi-page structure)
+- [x] Dataset hard-delete tested with transactional cascade and PII-free audit log
+- [x] `Dockerfile`, `docker-compose.yml`, and CI workflow template (`docs/ci.yml.example` — copy to `.github/workflows/ci.yml` in GitHub UI or with a `workflow`-scoped token) configured
+- [x] No secrets or customer data committed to source control
+- [ ] Run post-launch human pilot evaluation (`docs/PILOT_EVALUATION.md`)
+- [ ] Configure automated daily PostgreSQL backup schedule on host provider

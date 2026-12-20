@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cx_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
+      POSTGRES_DB: cx_intelligence
+    ports:
+      - "5432:5432"
+    volumes:
+      - cx_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cx_user -d cx_intelligence"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://cx_user:${POSTGRES_PASSWORD:-change_me_local_only}@postgres:5432/cx_intelligence?schema=public
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL_NAME: ${AI_MODEL_NAME:-gemini-1.5-flash}
+      MAX_FILE_SIZE_BYTES: 26214400
+      MAX_ROW_COUNT: 10000
+    ports:
+      - "3000:3000"
+
+volumes:
+  cx_pgdata:
