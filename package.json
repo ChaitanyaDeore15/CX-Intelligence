@@ -17,6 +17,8 @@
     "db:seed": "node prisma/seed.js"
   },
   "dependencies": {
+    "@neon/config": "^1.18.1",
+    "@neon/env": "^2.1.30",
     "@prisma/client": "^5.21.1",
     "@types/node": "^22.8.1",
     "@types/papaparse": "^5.3.14",
