@@ -2,10 +2,21 @@ import { NextResponse } from 'next/server';
 import { parseCsvText } from '@/lib/csv-parser';
 import { detectColumnMappings } from '@/lib/mapping';
 import { prisma } from '@/lib/db';
+import { checkRateLimit, getClientIdentifier } from '@/lib/rate-limit';
+import { logEvent } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
+  const clientId = getClientIdentifier(request);
+  const rl = checkRateLimit(`upload:${clientId}`, 20, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { success: false, error: { code: 'RATE_LIMITED', message: 'Too many uploads. Please wait a minute and retry.' } },
+      { status: 429 }
+    );
+  }
+
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
@@ -13,6 +24,13 @@ export async function POST(request: Request) {
     if (!file) {
       return NextResponse.json(
         { success: false, error: { code: 'NO_FILE', message: 'No CSV file provided' } },
+        { status: 400 }
+      );
+    }
+
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      return NextResponse.json(
+        { success: false, error: { code: 'UNSUPPORTED_FILE_TYPE', message: 'Only .csv files are supported in the MVP.' } },
         { status: 400 }
       );
     }
@@ -66,7 +84,7 @@ export async function POST(request: Request) {
     // Detect column mappings
     const suggestedMapping = detectColumnMappings(parsed.headers);
 
-    // Create Dataset record in UPLOADED status
+    // Create Dataset record in UPLOADED status + audit event
     const dataset = await prisma.dataset.create({
       data: {
         name: file.name.replace(/\.[^/.]+$/, ''),
@@ -77,6 +95,24 @@ export async function POST(request: Request) {
         status: 'UPLOADED',
         columnMapping: JSON.stringify(suggestedMapping),
       },
+    });
+
+    await prisma.auditEvent.create({
+      data: {
+        datasetId: dataset.id,
+        action: 'DATASET_UPLOADED',
+        detailsJson: JSON.stringify({
+          fileName: file.name,
+          fileSizeBytes: file.size,
+          totalRows: parsed.totalRows,
+        }),
+      },
+    });
+
+    logEvent('info', 'dataset_uploaded', {
+      datasetId: dataset.id,
+      fileSizeBytes: file.size,
+      totalRows: parsed.totalRows,
     });
 
     // We return preview rows (first 25 rows) and detected mappings

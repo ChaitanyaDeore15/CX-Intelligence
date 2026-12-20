@@ -103,6 +103,17 @@ export async function POST(
       }
     }
 
+    await prisma.auditEvent.create({
+      data: {
+        datasetId: id,
+        action: 'INSIGHTS_GENERATED',
+        detailsJson: JSON.stringify({
+          insightsCount: generated.length,
+          analyzedResponses: responses.length,
+        }),
+      },
+    });
+
     return NextResponse.json({
       success: true,
       data: {
