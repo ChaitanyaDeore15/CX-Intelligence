@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   UploadCloud,
@@ -20,11 +20,13 @@ import { Badge } from '../../components/ui/Badge';
 
 export default function UploadPage() {
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [csvRawText, setCsvRawText] = useState<string>('');
   const [dragOver, setDragOver] = useState(false);
   const [step, setStep] = useState<'upload' | 'mapping' | 'validation'>('upload');
   const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   // Upload response state
   const [datasetId, setDatasetId] = useState<string>('');
@@ -52,6 +54,7 @@ export default function UploadPage() {
   const [confirming, setConfirming] = useState(false);
 
   const handleFile = async (file: File) => {
+    setUploadError(null);
     setSelectedFile(file);
     const text = await file.text();
     setCsvRawText(text);
@@ -78,10 +81,10 @@ export default function UploadPage() {
         setMapping(newMap);
         setStep('mapping');
       } else {
-        alert(data.error?.message || 'Failed to upload CSV');
+        setUploadError(data.error?.message || 'Failed to upload CSV');
       }
-    } catch (e) {
-      alert('Network error during file upload');
+    } catch {
+      setUploadError('Network error during file upload. Please try again.');
     } finally {
       setUploading(false);
     }
@@ -186,9 +189,20 @@ export default function UploadPage() {
             full names) is automatically masked before any AI text analysis.
           </Alert>
 
+          {uploadError && (
+            <Alert variant="error" title="Upload Failed">
+              {uploadError}
+            </Alert>
+          )}
+
           <Card>
             <CardContent className="p-8">
               <div
+                onClick={(e) => {
+                  if (!uploading && (e.target as HTMLElement).closest('button') === null) {
+                    fileInputRef.current?.click();
+                  }
+                }}
                 onDragOver={(e) => {
                   e.preventDefault();
                   setDragOver(true);
@@ -201,10 +215,10 @@ export default function UploadPage() {
                     handleFile(e.dataTransfer.files[0]);
                   }
                 }}
-                className={`border-2 border-dashed rounded-2xl p-10 text-center transition-all ${
+                className={`border-2 border-dashed rounded-2xl p-10 text-center transition-all cursor-pointer ${
                   dragOver
                     ? 'border-indigo-500 bg-indigo-50/50'
-                    : 'border-slate-300 hover:border-slate-400 bg-slate-50/50'
+                    : 'border-slate-300 hover:border-indigo-400 bg-slate-50/50'
                 }`}
               >
                 <div className="mx-auto h-16 w-16 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mb-4 shadow-sm">
@@ -219,23 +233,32 @@ export default function UploadPage() {
                 </p>
 
                 <div className="mt-6 flex items-center justify-center gap-3">
-                  <label htmlFor="csv-file-input">
-                    <input
-                      id="csv-file-input"
-                      type="file"
-                      accept=".csv,text/csv"
-                      className="hidden"
-                      disabled={uploading}
-                      onChange={(e) => {
-                        if (e.target.files && e.target.files[0]) {
-                          handleFile(e.target.files[0]);
-                        }
-                      }}
-                    />
-                    <Button type="button" variant="primary" size="md" isLoading={uploading} className="cursor-pointer">
-                      Browse Files
-                    </Button>
-                  </label>
+                  <input
+                    ref={fileInputRef}
+                    id="csv-file-input"
+                    type="file"
+                    accept=".csv,text/csv"
+                    className="hidden"
+                    disabled={uploading}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        handleFile(file);
+                      }
+                      // Reset input so selecting the same file again fires onChange
+                      e.target.value = '';
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="md"
+                    isLoading={uploading}
+                    onClick={() => fileInputRef.current?.click()}
+                    className="cursor-pointer"
+                  >
+                    Browse Files
+                  </Button>
                 </div>
               </div>
             </CardContent>

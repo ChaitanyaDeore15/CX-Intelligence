@@ -5,7 +5,23 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
-import { Sparkles, Quote, AlertTriangle, FileText } from 'lucide-react';
+import { Modal } from '@/components/ui/Modal';
+import { Sparkles, Quote, AlertTriangle, FileText, ChevronRight } from 'lucide-react';
+
+interface EvidenceRecord {
+  id: string;
+  sourceId: string;
+  rowNumber: number;
+  npsScore: number | null;
+  csatScore: number | null;
+  responseDate: string | null;
+  product: string | null;
+  region: string | null;
+  customerType: string | null;
+  sentiment: string | null;
+  commentText: string;
+  isCited: boolean;
+}
 
 export default function InsightsPage() {
   const [datasets, setDatasets] = useState<any[]>([]);
@@ -17,6 +33,53 @@ export default function InsightsPage() {
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [strengthFilter, setStrengthFilter] = useState('ALL');
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
+
+  // Paginated evidence modal state
+  const [evidenceModalOpen, setEvidenceModalOpen] = useState(false);
+  const [evidenceQuery, setEvidenceQuery] = useState<{ insightId?: string; theme?: string; title: string } | null>(null);
+  const [evidenceRecords, setEvidenceRecords] = useState<EvidenceRecord[]>([]);
+  const [evidenceTotal, setEvidenceTotal] = useState(0);
+  const [evidenceHasMore, setEvidenceHasMore] = useState(false);
+  const [evidenceLoading, setEvidenceLoading] = useState(false);
+  const [evidenceError, setEvidenceError] = useState<string | null>(null);
+
+  const fetchEvidencePage = async (
+    query: { insightId?: string; theme?: string },
+    offset: number,
+    append: boolean
+  ) => {
+    if (!selectedDatasetId) return;
+    setEvidenceLoading(true);
+    setEvidenceError(null);
+    try {
+      const params = new URLSearchParams({ offset: String(offset), limit: '10' });
+      if (query.insightId) params.set('insightId', query.insightId);
+      if (query.theme) params.set('theme', query.theme);
+
+      const res = await fetch(`/api/datasets/${selectedDatasetId}/evidence?${params.toString()}`);
+      const data = await res.json();
+      if (data.success && data.data) {
+        setEvidenceRecords((prev) => (append ? [...prev, ...data.data.records] : data.data.records));
+        setEvidenceTotal(data.data.totalMatching);
+        setEvidenceHasMore(data.data.hasMore);
+      } else {
+        setEvidenceError(data.error?.message || 'Unable to load supporting records.');
+      }
+    } catch {
+      setEvidenceError('Network error loading supporting records.');
+    } finally {
+      setEvidenceLoading(false);
+    }
+  };
+
+  const openEvidenceModal = (query: { insightId?: string; theme?: string; title: string }) => {
+    setEvidenceQuery(query);
+    setEvidenceRecords([]);
+    setEvidenceTotal(0);
+    setEvidenceHasMore(false);
+    setEvidenceModalOpen(true);
+    fetchEvidencePage(query, 0, false);
+  };
 
   useEffect(() => {
     fetch('/api/datasets')
@@ -174,6 +237,14 @@ export default function InsightsPage() {
                         &ldquo;{d.representativeQuotes[0].excerpt}&rdquo;
                       </p>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => openEvidenceModal({ theme: d.name, title: `Driver #${d.rank}: ${d.name}` })}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 pt-1"
+                    >
+                      <span>View More Records ({d.detractorCount})</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
                   </Card>
                 ))}
               </div>
@@ -248,11 +319,21 @@ export default function InsightsPage() {
               </div>
             )}
 
-            {insight.evidences && insight.evidences.length > 0 && (
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2">
+            <div className="mt-4 pt-4 border-t border-slate-100">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   Linked Supporting Customer Feedback (Evidence)
                 </span>
+                <button
+                  type="button"
+                  onClick={() => openEvidenceModal({ insightId: insight.id, title: insight.title })}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+                >
+                  <span>View More Records</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              {insight.evidences && insight.evidences.length > 0 ? (
                 <div className="space-y-2">
                   {insight.evidences.map((ev: any) => (
                     <div
@@ -271,8 +352,12 @@ export default function InsightsPage() {
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+              ) : (
+                <p className="text-xs text-slate-400">
+                  No quotes pinned yet — click &ldquo;View More Records&rdquo; to inspect matching underlying responses.
+                </p>
+              )}
+            </div>
           </Card>
         ))}
 
@@ -290,6 +375,81 @@ export default function InsightsPage() {
           </Card>
         )}
       </div>
+
+      {/* Supporting Evidence Records Modal */}
+      <Modal
+        isOpen={evidenceModalOpen}
+        onClose={() => setEvidenceModalOpen(false)}
+        title={evidenceQuery?.title || 'Supporting Survey Records'}
+        description={`Showing ${evidenceRecords.length} of ${evidenceTotal} matching PII-masked records`}
+        maxWidth="2xl"
+        footer={
+          <div className="flex items-center justify-between w-full">
+            <span className="text-[11px] text-slate-500">
+              {evidenceRecords.length} / {evidenceTotal} loaded
+            </span>
+            <div className="flex items-center gap-2">
+              {evidenceHasMore && evidenceQuery && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  isLoading={evidenceLoading}
+                  onClick={() => fetchEvidencePage(evidenceQuery, evidenceRecords.length, true)}
+                >
+                  Load More Records
+                </Button>
+              )}
+              <Button variant="primary" size="sm" onClick={() => setEvidenceModalOpen(false)}>
+                Close
+              </Button>
+            </div>
+          </div>
+        }
+      >
+        <div className="space-y-2.5">
+          {evidenceError && <Alert variant="error">{evidenceError}</Alert>}
+
+          {evidenceRecords.map((rec) => (
+            <div key={rec.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs space-y-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono font-semibold text-slate-900">{rec.sourceId}</span>
+                  {rec.isCited && <Badge variant="purple" size="sm">Cited</Badge>}
+                  {rec.sentiment && (
+                    <Badge
+                      variant={rec.sentiment === 'POSITIVE' ? 'success' : rec.sentiment === 'NEGATIVE' ? 'error' : 'warning'}
+                      size="sm"
+                    >
+                      {rec.sentiment}
+                    </Badge>
+                  )}
+                </div>
+                <span className="font-mono text-[11px] text-slate-500">
+                  NPS: <strong className="text-slate-900">{rec.npsScore ?? '—'}</strong> · CSAT:{' '}
+                  <strong className="text-slate-900">{rec.csatScore ?? '—'}</strong>
+                  {rec.responseDate ? ` · ${rec.responseDate}` : ''}
+                </span>
+              </div>
+              <p className="text-slate-700 leading-relaxed">
+                {rec.commentText ? `“${rec.commentText}”` : <span className="italic text-slate-400">No comment provided.</span>}
+              </p>
+              <div className="text-[10px] text-slate-400 font-mono">
+                {[rec.product, rec.region, rec.customerType].filter(Boolean).join(' · ') || 'Unspecified segment'}
+              </div>
+            </div>
+          ))}
+
+          {evidenceLoading && evidenceRecords.length === 0 && (
+            <p className="text-xs text-slate-500 text-center py-6">Loading matching records...</p>
+          )}
+
+          {!evidenceLoading && !evidenceError && evidenceRecords.length === 0 && (
+            <p className="text-xs text-slate-500 text-center py-6">
+              No additional matching records found for this scope.
+            </p>
+          )}
+        </div>
+      </Modal>
     </div>
   );
 }
